@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://dlbik0l5g46gy"]
+
+[ext_resource type="Script" path="res://2D/SlideNodes/Scripts/List/Elements/SectionElement.gd" id="1_fpuss"]
+[ext_resource type="FontFile" uid="uid://13eydhh4vq4l" path="res://2D/SlideNodes/Resources/Fonts/Poppins/Poppins-Bold.ttf" id="2_738jl"]
+[ext_resource type="FontFile" uid="uid://b8xucfp7aqkhh" path="res://2D/SlideNodes/Resources/Fonts/Poppins/Poppins-Medium.ttf" id="3_ij4it"]
+
+[node name="Part" type="HBoxContainer"]
+theme_override_constants/separation = 30
+alignment = 1
+script = ExtResource("1_fpuss")
+
+[node name="SectionNumber" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.509804, 0.12549, 1)
+theme_override_fonts/font = ExtResource("2_738jl")
+theme_override_font_sizes/font_size = 50
+text = "01"
+horizontal_alignment = 2
+
+[node name="SectionTitle" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_ij4it")
+theme_override_font_sizes/font_size = 50
+text = "Part One"

@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://b03ayvufxn6q2"]
+
+[ext_resource type="Theme" uid="uid://mb21i2n52rel" path="res://2D/SlideNodes/Themes/SlidesWhite.tres" id="1_f0cse"]
+[ext_resource type="Script" path="res://2D/SlideNodes/Scripts/Slides/SummarySlide.gd" id="2_cu4fi"]
+[ext_resource type="PackedScene" uid="uid://dit7n41dswffs" path="res://2D/SlideNodes/SlideScenes/Lists/ListBuilder.tscn" id="3_samt1"]
+[ext_resource type="PackedScene" uid="uid://dlbik0l5g46gy" path="res://2D/SlideNodes/SlideScenes/Lists/SectionElement.tscn" id="4_fpn45"]
+
+[node name="Summary" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_f0cse")
+script = ExtResource("2_cu4fi")
+sections = Array[String](["Part one ", "Part Two", "Part Three"])
+
+[node name="Container" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Container"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 105
+text = "Summary"
+horizontal_alignment = 1
+
+[node name="SectionContainer" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SectionBuilder" parent="Container/SectionContainer" instance=ExtResource("3_samt1")]
+unique_name_in_owner = true
+layout_mode = 2
+scene = ExtResource("4_fpn45")

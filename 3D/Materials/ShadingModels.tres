@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://bmxwobgaaavyh"]
+
+[ext_resource type="Shader" uid="uid://qfkmc20o4ms0" path="res://3D/Shaders/ShadingModels.tres" id="1_vlr0l"]
+[ext_resource type="Texture2D" uid="uid://cyd1apigvb0ms" path="res://3D/Meshes/ShadingModels/LightMap.png" id="2_0chdj"]
+
+[sub_resource type="Gradient" id="Gradient_oeg1b"]
+offsets = PackedFloat32Array(0.37276, 0.390681, 0.799283, 0.913979, 1)
+colors = PackedColorArray(0, 0.333333, 0.439216, 1, 0.0855, 0.432725, 0.57, 1, 0.372549, 0.705882, 0.839216, 1, 0.834559, 0.923407, 0.957108, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cpa35"]
+gradient = SubResource("Gradient_oeg1b")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vlr0l")
+shader_parameter/LightInfo = ExtResource("2_0chdj")
+shader_parameter/Gradient = SubResource("GradientTexture1D_cpa35")

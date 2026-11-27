@@ -1,0 +1,5419 @@
+[gd_scene load_steps=123 format=3 uid="uid://b0urtqjk3dd7w"]
+
+[ext_resource type="Script" path="res://Slides/Utils/AutoShow.gd" id="1_uombu"]
+[ext_resource type="Script" path="res://Slides/Utils/Clock.gd" id="2_kwb78"]
+[ext_resource type="FontFile" uid="uid://ch0flwbphwt55" path="res://2D/SlideNodes/Resources/Fonts/Inter/Inter-Light.ttf" id="3_reetd"]
+[ext_resource type="Script" path="res://Slides/Utils/Notes.gd" id="4_xskki"]
+[ext_resource type="Script" path="res://Slides/Utils/WindowData.gd" id="5_p1gxv"]
+[ext_resource type="Script" path="res://Slides/Utils/ViewportRender.gd" id="6_430xn"]
+[ext_resource type="Script" path="res://Scripts/FullscreenToggle.gd" id="7_6ryu1"]
+[ext_resource type="Script" path="res://Animation/Scripts/Timeline.gd" id="8_wa3dj"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Base/SlideKeyframe.gd" id="9_15ukd"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Base/NoteKeyframe.gd" id="10_o6yj2"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/FloatPropertyKeyframe.gd" id="11_vkka5"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/Vector2PropertyKeyframe.gd" id="12_0q8tg"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/AnimationKeyframe.gd" id="13_bfa2e"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/ColorPropertyKeyframe.gd" id="14_8vbng"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/Vector3PropertyKeyframe.gd" id="15_c1s6k"]
+[ext_resource type="Theme" uid="uid://mb21i2n52rel" path="res://2D/SlideNodes/Themes/SlidesWhite.tres" id="16_7trcd"]
+[ext_resource type="Texture2D" uid="uid://30yu62dsaa1n" path="res://2D/Images/Sun.svg" id="17_vikon"]
+[ext_resource type="Texture2D" uid="uid://dcbrpaicum2wo" path="res://2D/Images/Earth.svg" id="18_0wn5d"]
+[ext_resource type="Texture2D" uid="uid://ckgnvb8dut1h3" path="res://2D/Images/Continents.svg" id="19_8yat2"]
+[ext_resource type="Texture2D" uid="uid://b33x42l5d8gt2" path="res://2D/Images/Controller.svg" id="20_mdncx"]
+[ext_resource type="Texture2D" uid="uid://cprvv1a7y8f5r" path="res://2D/Images/Corridor/Normal.jpg" id="21_uppd1"]
+[ext_resource type="Texture2D" uid="uid://baif43w6wnv8t" path="res://2D/Images/Corridor/Creppy.jpg" id="22_ddnvq"]
+[ext_resource type="Texture2D" uid="uid://cudc5aqaktdg4" path="res://2D/Images/Corridor/Danger.jpg" id="23_tllyg"]
+[ext_resource type="PackedScene" uid="uid://b03ayvufxn6q2" path="res://2D/SlideNodes/SlideScenes/Slides/Summary.tscn" id="24_26umc"]
+[ext_resource type="PackedScene" uid="uid://kttywm4c5jja" path="res://2D/SlideNodes/SlideScenes/Slides/SectionTitle.tscn" id="25_jncj2"]
+[ext_resource type="FontFile" uid="uid://c26w0pia0vumc" path="res://2D/SlideNodes/Resources/Fonts/Inter/Inter-Regular.ttf" id="26_i0rdg"]
+[ext_resource type="Texture2D" uid="uid://gkrgb88y72kw" path="res://2D/Images/pbr_book_cover-4ed.jpg" id="27_qt8sr"]
+[ext_resource type="FontFile" uid="uid://juy7oy06b0cv" path="res://2D/SlideNodes/Resources/Fonts/Poppins/Poppins-BoldItalic.ttf" id="28_p47rt"]
+[ext_resource type="FontFile" uid="uid://bv6n4g37bfa6a" path="res://2D/SlideNodes/Resources/Fonts/Inter/Inter-RegularItalic.ttf" id="29_lag2g"]
+[ext_resource type="Texture2D" uid="uid://cgxac7mfusu8x" path="res://2D/Images/MaterialEditors/Unreal.png" id="30_bb63u"]
+[ext_resource type="Texture2D" uid="uid://b3om5j54br8vi" path="res://2D/Images/MaterialEditors/Unity.png" id="31_t4np5"]
+[ext_resource type="Texture2D" uid="uid://c52joeavvuyin" path="res://2D/Images/MaterialEditors/Godot.png" id="32_j6751"]
+[ext_resource type="Texture2D" uid="uid://ceynwnqieh3rh" path="res://2D/Images/MaterialEditors/Blender.png" id="33_3ph5g"]
+[ext_resource type="PackedScene" uid="uid://4rbssbsx0f0d" path="res://Animation/UI/Navigator.tscn" id="34_bdpnx"]
+[ext_resource type="Script" path="res://Scripts/LineDrawing/TriangleDrawer.gd" id="35_sejxp"]
+[ext_resource type="PackedScene" uid="uid://cvruoge3x2jjd" path="res://3D/Meshes/Icosphere.glb" id="36_q5vof"]
+[ext_resource type="PackedScene" uid="uid://cuy0ekf7x6moo" path="res://3D/Meshes/Icosphere_Wireframe.glb" id="37_lcrd6"]
+[ext_resource type="PackedScene" uid="uid://dsv5bfrwjxxcs" path="res://Lines/Empty.tscn" id="38_a4die"]
+[ext_resource type="PackedScene" uid="uid://bi0wfrf5uwsb0" path="res://Lines/CameraLine.tscn" id="39_7x2xc"]
+[ext_resource type="Script" path="res://Scripts/LineDrawing/MultilineArrowAmount3D.gd" id="40_morch"]
+[ext_resource type="Shader" uid="uid://b6bd7xyr3hfe3" path="res://3D/Shaders/FreshelLit.tres" id="41_c0oad"]
+[ext_resource type="PackedScene" uid="uid://cw7c0s4cdoih3" path="res://3D/Meshes/ShadingModels/Gouraud.glb" id="42_dvpoa"]
+[ext_resource type="PackedScene" uid="uid://bsv0fyd6dlnyq" path="res://3D/Meshes/ShadingModels/Labert.glb" id="43_e56jn"]
+[ext_resource type="PackedScene" uid="uid://bxuw4r170txxm" path="res://3D/Meshes/ShadingModels/Phong.glb" id="44_cf3mb"]
+[ext_resource type="Texture2D" uid="uid://ccm8ufa8uw7nd" path="res://2D/Images/BXDF/Surface.svg" id="45_b4h0t"]
+[ext_resource type="Texture2D" uid="uid://cxouqx4brdb3o" path="res://2D/Images/BXDF/SSR.svg" id="46_ll87a"]
+[ext_resource type="PackedScene" uid="uid://epp0ifgvrdpb" path="res://3D/Meshes/Utils/HalfSkyBox.glb" id="47_yxgoa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fuj5r"]
+bg_color = Color(0.156863, 0.156863, 0.156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s5fn8"]
+bg_color = Color(0.360784, 0.360784, 0.360784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.8, 0.141176)
+
+[sub_resource type="Animation" id="Animation_u7i5m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Slider/EarthPivot/Earth/ContinentPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_7tyjq"]
+resource_name = "Rotation"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.28319]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Slider/EarthPivot/Earth/ContinentPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nn070"]
+_data = {
+"RESET": SubResource("Animation_u7i5m"),
+"Rotation": SubResource("Animation_7tyjq")
+}
+
+[sub_resource type="Animation" id="Animation_ss7gq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.261799]
+}
+
+[sub_resource type="Animation" id="Animation_bbuqx"]
+resource_name = "Wiggle"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2.37841, -2.37841),
+"update": 0,
+"values": [-0.0872665, 0.0872665]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cbaki"]
+_data = {
+"RESET": SubResource("Animation_ss7gq"),
+"Wiggle": SubResource("Animation_bbuqx")
+}
+
+[sub_resource type="Animation" id="Animation_00631"]
+resource_name = "Flocker"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.15, 0.225, 0.3, 0.4, 0.45, 0.5, 0.6, 0.65, 0.75, 0.8, 0.9, 0.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, true, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.2, 0.25, 0.35, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.02, 1.02), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.065, 1.065), Vector2(1, 1), Vector2(1.04, 1.04), Vector2(1.1, 1.1), Vector2(1.03, 1.03), Vector2(1.01, 1.01), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.15, 0.25, 0.3, 0.4, 0.4625, 0.55, 0.65, 0.7, 0.7625, 0.85, 0.95, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0174533, -0.0349066, 0.0, 0.0261799, 0.0, 0.0174533, -0.0349066, 0.0, 0.0, 0.0174533, -0.0349066, 0.0, 0.0261799]
+}
+
+[sub_resource type="Animation" id="Animation_b0u71"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pr0y1"]
+_data = {
+"Flocker": SubResource("Animation_00631"),
+"RESET": SubResource("Animation_b0u71")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ke30i"]
+bg_color = Color(0.94902, 0.94902, 0.94902, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvqno"]
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="Animation" id="Animation_vrw0u"]
+resource_name = "Camera"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("3D/CameraRig/Camera3D:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.3, 2, 2.9, 4, 5, 8, 9),
+"transitions": PackedFloat32Array(0.287175, -6.06286, -3.605, -2, -3.605, -2.73208, 1, -5.09824, 1),
+"update": 0,
+"values": [10.4, 24.6, 24.6, 70.0, 24.6, 35.9, 17.8, 17.8, 10.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("3D/CameraRig:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 2.9, 3, 4, 5, 6, 6.1, 6.2, 7, 8, 9, 9.1, 10),
+"transitions": PackedFloat32Array(-4.59479, -3.13834, -2, -2, 0.258817, -3.36358, 2, 1, 0.392292, 0.5, -2.7, -2.7, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.704, 2.095), Vector3(0, 2.49299, 10.5241), Vector3(2.86251, -0.469529, 2.47484), Vector3(6, -0.5, 3), Vector3(16, 3.24707, 5), Vector3(16, 3.71516, 8.90488), Vector3(16, 8.05055, 8.90488), Vector3(16, 10.5354, 0.233555), Vector3(32, 10.535, 0.234), Vector3(30.819, 3, 10), Vector3(30.8187, 0, 10), Vector3(32, 0, 10), Vector3(40, 0, 10), Vector3(50, 0, 17), Vector3(50, 0, 17)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("3D/CameraRig:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 2.9, 3, 4, 5, 6, 6.1, 8),
+"transitions": PackedFloat32Array(0.287175, -3.36359, -2, -2, 0.258817, -3.36358, -3.36358, -3.36358, 1, 1),
+"update": 0,
+"values": [Vector3(-0.523599, 0, 0), Vector3(-0.230384, 0, 0), Vector3(-0.230384, 0.723788, 0), Vector3(-0.230383, 0, 0), Vector3(0.124651, 0, 0), Vector3(-0.278433, 0, 0), Vector3(-0.120323, 0, 0), Vector3(-0.120323, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("3D/Sun:shadow_enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 9, 9.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_bdv57"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("3D/CameraRig/Camera3D:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [24.6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("3D/CameraRig:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("3D/CameraRig:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("3D/Sun:shadow_enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jycp3"]
+_data = {
+"Camera": SubResource("Animation_vrw0u"),
+"RESET": SubResource("Animation_bdv57")
+}
+
+[sub_resource type="Environment" id="Environment_5q5ax"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.5, 0.5, 1)
+glow_enabled = true
+fog_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_xvy4d"]
+resource_name = "MainAnimation"
+length = 50.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1_Render:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2.54912, -2.54912),
+"update": 0,
+"values": [Color(0.960784, 0.513726, 0.12549, 0), Color(0.960784, 0.509804, 0.12549, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2_Render:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(-2.54912, -2.54912),
+"update": 0,
+"values": [Color(0.960784, 0.513726, 0.12549, 0), Color(0.960784, 0.509804, 0.12549, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1/0:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(-8.28211, -8.28211),
+"update": 0,
+"values": [Vector3(-0.135799, 0.273253, 0.417899), Vector3(-2.21779, -0.000975132, -1.61691)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1/1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(-8.28211, -8.28211),
+"update": 0,
+"values": [Vector3(-0.373799, 0.232653, 0.271599), Vector3(-2.03716, -0.109293, -1.97831)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1/2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(-8.28211, -8.28211),
+"update": 0,
+"values": [Vector3(-0.2197, 0.441053, 0.1596), Vector3(-2.07495, 0.181925, -1.9027)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2/1:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(-8.28211, -8.28211),
+"update": 0,
+"values": [Vector3(0.0839013, 0.441053, 0.258299), Vector3(-2.24606, 0.277838, -1.56035)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2/2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(-8.28211, -8.28211),
+"update": 0,
+"values": [Vector3(-0.2197, 0.441053, 0.1596), Vector3(-2.07495, 0.181925, -1.9027)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2/0:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(-8.28211, -8.28211),
+"update": 0,
+"values": [Vector3(-0.135799, 0.273253, 0.417899), Vector3(-2.21779, -0.000975132, -1.61691)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray1/Renderer1:amount")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(-0.5, 2, 3),
+"transitions": PackedFloat32Array(1, -4.43828, -4.43828),
+"update": 0,
+"values": [0.0, 0.0, 0.87]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray2/Renderer2:amount")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(-0.5, 2.5, 3.5),
+"transitions": PackedFloat32Array(1, -4.43828, -4.43828),
+"update": 0,
+"values": [0.0, 0.0, 0.8]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray3/Renderer3:amount")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(-0.5, 3, 4),
+"transitions": PackedFloat32Array(1, -4.43828, -4.43828),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray1/Renderer1:thickness")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(-0.5, 2, 2.3),
+"transitions": PackedFloat32Array(1, 0.31864, 0.31864),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray2/Renderer2:thickness")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(-0.5, 2.5, 2.8),
+"transitions": PackedFloat32Array(1, 0.31864, 0.31864),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray3/Renderer3:thickness")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(-0.5, 3, 3.3),
+"transitions": PackedFloat32Array(1, 0.31864, 0.31864),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+
+[sub_resource type="Animation" id="Animation_axanf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1_Render:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.960784, 0.509804, 0.12549, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2_Render:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.960784, 0.509804, 0.12549, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1/0:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.135799, 0.273253, 0.417899)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1/1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.373799, 0.232653, 0.271599)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_1/2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.2197, 0.441053, 0.1596)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2/1:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0839013, 0.441053, 0.258299)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2/2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.2197, 0.441053, 0.1596)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("3D/RastVsRt/Rastérisation/Triangle_2/0:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.135799, 0.273253, 0.417899)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray1/Renderer1:amount")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.9]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray2/Renderer2:amount")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray3/Renderer3:amount")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray1/Renderer1:thickness")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray2/Renderer2:thickness")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("3D/RastVsRt/Lancer De rayons/CameraLine/Ray3/Renderer3:thickness")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yuaox"]
+_data = {
+"MainAnimation": SubResource("Animation_xvy4d"),
+"RESET": SubResource("Animation_axanf")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o2jjj"]
+albedo_color = Color(0, 0.45098, 0.6, 1)
+metallic = 0.2
+metallic_specular = 1.0
+roughness = 0.7
+emission_enabled = true
+emission = Color(0, 0.282353, 0.439216, 1)
+emission_energy_multiplier = 0.9
+rim_enabled = true
+rim_tint = 1.0
+clearcoat = 0.09
+clearcoat_roughness = 1.0
+subsurf_scatter_strength = 1.0
+subsurf_scatter_skin_mode = true
+subsurf_scatter_transmittance_enabled = true
+subsurf_scatter_transmittance_depth = 6.953
+subsurf_scatter_transmittance_boost = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qejjw"]
+shading_mode = 0
+albedo_color = Color(0.458824, 0.784314, 0.901961, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwuvv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dqg4q"]
+material = SubResource("StandardMaterial3D_hwuvv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m53ho"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_p8f7a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_op5wa"]
+resource_name = "Rotation"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 6.28319)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2hlsp"]
+_data = {
+"RESET": SubResource("Animation_p8f7a"),
+"Rotation": SubResource("Animation_op5wa")
+}
+
+[sub_resource type="SphereMesh" id="SphereMesh_igxmv"]
+material = SubResource("StandardMaterial3D_o2jjj")
+
+[sub_resource type="Animation" id="Animation_1vsp6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4m4li"]
+resource_name = "Rotation"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -6.28319)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5v8ll"]
+_data = {
+"RESET": SubResource("Animation_1vsp6"),
+"Rotation": SubResource("Animation_4m4li")
+}
+
+[sub_resource type="SphereMesh" id="SphereMesh_b4lq6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6pvf"]
+albedo_color = Color(0, 0.333333, 0.439216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8fuu"]
+albedo_color = Color(0.960784, 0.509804, 0.12549, 1)
+roughness = 0.16
+
+[sub_resource type="Gradient" id="Gradient_7vqxb"]
+offsets = PackedFloat32Array(0, 0.235521, 0.478764, 0.710425, 1)
+colors = PackedColorArray(0.25098, 0.25098, 1, 1, 0.4, 0.705882, 1, 1, 0.717647, 0.490196, 1, 1, 0.313726, 0.615686, 1, 1, 0.74902, 0.74902, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a2ifm"]
+noise_type = 2
+frequency = 0.037
+fractal_type = 0
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jn2p1"]
+width = 1024
+height = 1024
+color_ramp = SubResource("Gradient_7vqxb")
+noise = SubResource("FastNoiseLite_a2ifm")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qmd8d"]
+albedo_color = Color(0.701961, 0.701961, 0.72549, 1)
+metallic = 1.0
+roughness = 0.36
+normal_enabled = true
+normal_scale = 0.61
+normal_texture = SubResource("NoiseTexture2D_jn2p1")
+
+[sub_resource type="Gradient" id="Gradient_wwp08"]
+offsets = PackedFloat32Array(0, 0.123552, 0.305019, 0.490348, 1)
+colors = PackedColorArray(0, 0.333333, 0.439216, 1, 0.372549, 0.705882, 0.839216, 1, 0, 0.247059, 0.329412, 1, 0.372549, 0.705882, 0.839216, 1, 0.141176, 0.435294, 0.552941, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0m6kl"]
+gradient = SubResource("Gradient_wwp08")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ncvvr"]
+render_priority = 0
+shader = ExtResource("41_c0oad")
+shader_parameter/FresnelPower = 1.0
+shader_parameter/Gradient = SubResource("GradientTexture1D_0m6kl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_necfy"]
+albedo_color = Color(0.960784, 0.509804, 0.12549, 1)
+metallic = 1.0
+roughness = 0.48
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vfvmn"]
+noise_type = 4
+frequency = 0.0875
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kmxfr"]
+as_normal_map = true
+bump_strength = 18.0
+noise = SubResource("FastNoiseLite_vfvmn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0enjs"]
+albedo_color = Color(0.580392, 0.580392, 0.6, 1)
+roughness = 0.81
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_kmxfr")
+
+[sub_resource type="Animation" id="Animation_382d5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qoiht"]
+resource_name = "Rotation"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.28319, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3yya5"]
+_data = {
+"RESET": SubResource("Animation_382d5"),
+"Rotation": SubResource("Animation_qoiht")
+}
+
+[sub_resource type="Animation" id="Animation_kxl0b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rays/Incident:thickness")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rays/Incident:amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rays/Refracted:thickness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rays/Refracted:amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rays/BRDF Pivot/Diffuse 1:thickness")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rays/BRDF Pivot/Diffuse 1:amount")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rays/BRDF Pivot/Diffuse 2:thickness")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rays/BRDF Pivot/Diffuse 2:amount")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Rays/BRDF Pivot/Diffuse 3:thickness")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Rays/BRDF Pivot/Diffuse 3:amount")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Rays/BRDF Pivot/Diffuse 4:thickness")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Rays/BRDF Pivot/Diffuse 4:amount")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Rays/BRDF Pivot/Diffuse 5:thickness")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Rays/BRDF Pivot/Diffuse 5:amount")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Rays/BRDF Pivot/Specular:thickness")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Rays/BRDF Pivot/Specular:amount")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Rays/Incident:size")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Rays/BTDF Pivot/Transmision 1:thickness")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Rays/BTDF Pivot/Transmision 1:amount")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Rays/BTDF Pivot/Transmision 2:thickness")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Rays/BTDF Pivot/Transmision 2:amount")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Rays/BTDF Pivot/Transmision 3:thickness")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Rays/BTDF Pivot/Transmision 3:amount")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Rays/BTDF Pivot/Transmision 4:thickness")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Rays/BTDF Pivot/Transmision 4:amount")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Rays/BSSDF Pivot/Translucence 1:thickness")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Rays/BSSDF Pivot/Translucence 1:amount")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Rays/BSSDF Pivot/Translucence 2:thickness")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Rays/BSSDF Pivot/Translucence 2:amount")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Rays/BSSDF Pivot/Translucence 3:thickness")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Rays/BSSDF Pivot/Translucence 3:amount")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Surface/SSR:modulate")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.392157)]
+}
+
+[sub_resource type="Animation" id="Animation_s2ct7"]
+resource_name = "Rays"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rays/Incident:thickness")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rays/Incident:amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(2, 2, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rays/Refracted:thickness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.6, 3.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rays/Refracted:amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.5, 3.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rays/BRDF Pivot/Diffuse 1:thickness")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6, 2.5, 2.6, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 2, 1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0, 0.0, 0.0, 4.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rays/BRDF Pivot/Diffuse 1:amount")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(2, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rays/BRDF Pivot/Diffuse 2:thickness")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6, 2.5, 2.6, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 2, 1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0, 0.0, 0.0, 4.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rays/BRDF Pivot/Diffuse 2:amount")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(2, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Rays/BRDF Pivot/Diffuse 3:thickness")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6, 2.5, 2.6, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 2, 1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0, 0.0, 0.0, 4.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Rays/BRDF Pivot/Diffuse 3:amount")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(2, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Rays/BRDF Pivot/Diffuse 4:thickness")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6, 2.5, 2.6, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 2, 1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0, 0.0, 0.0, 4.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Rays/BRDF Pivot/Diffuse 4:amount")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(2, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Rays/BRDF Pivot/Diffuse 5:thickness")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6, 2.5, 2.6, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 2, 1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0, 0.0, 0.0, 4.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Rays/BRDF Pivot/Diffuse 5:amount")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(2, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Rays/BRDF Pivot/Specular:thickness")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6, 2.5, 2.6, 3.5, 3.6),
+"transitions": PackedFloat32Array(1, 0.5, 1, 2, 1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0, 4.0, 0.0, 0.0, 4.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Rays/BRDF Pivot/Specular:amount")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(2, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Rays/Incident:size")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(1.5, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.0, 0.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Rays/BTDF Pivot/Transmision 1:thickness")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.6),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Rays/BTDF Pivot/Transmision 1:amount")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 2.7, 3.5),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Rays/BTDF Pivot/Transmision 2:thickness")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.6),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Rays/BTDF Pivot/Transmision 2:amount")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 2.7, 3.5),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Rays/BTDF Pivot/Transmision 3:thickness")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.6),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Rays/BTDF Pivot/Transmision 3:amount")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 2.7, 3.5),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Rays/BTDF Pivot/Transmision 4:thickness")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.6),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Rays/BTDF Pivot/Transmision 4:amount")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 2.7, 3.5),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Rays/BSSDF Pivot/Translucence 1:thickness")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 4, 4.1),
+"transitions": PackedFloat32Array(1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Rays/BSSDF Pivot/Translucence 1:amount")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 4, 5),
+"transitions": PackedFloat32Array(1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Rays/BSSDF Pivot/Translucence 2:thickness")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 4, 4.1),
+"transitions": PackedFloat32Array(1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Rays/BSSDF Pivot/Translucence 2:amount")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 4, 5),
+"transitions": PackedFloat32Array(1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Rays/BSSDF Pivot/Translucence 3:thickness")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 4, 4.1),
+"transitions": PackedFloat32Array(1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 4.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Rays/BSSDF Pivot/Translucence 3:amount")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 4, 5),
+"transitions": PackedFloat32Array(1, 0.5, 0.5),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Surface/SSR:modulate")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 4, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.588235)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_svkar"]
+_data = {
+"RESET": SubResource("Animation_kxl0b"),
+"Rays": SubResource("Animation_s2ct7")
+}
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dfqwt"]
+radius = 0.1
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewy8a"]
+shading_mode = 0
+albedo_color = Color(0.0627451, 0.772549, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_cdmyf"]
+
+[sub_resource type="Gradient" id="Gradient_05xoi"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_r7qia"]
+gradient = SubResource("Gradient_05xoi")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccnca"]
+transparency = 1
+albedo_color = Color(0.180392, 0.552941, 0.690196, 1)
+roughness = 0.05
+clearcoat_enabled = true
+clearcoat_roughness = 0.43
+anisotropy = -1.0
+subsurf_scatter_enabled = true
+subsurf_scatter_texture = SubResource("GradientTexture1D_r7qia")
+subsurf_scatter_transmittance_enabled = true
+subsurf_scatter_transmittance_depth = 5.654
+subsurf_scatter_transmittance_boost = 1.0
+refraction_enabled = true
+
+[sub_resource type="Animation" id="Animation_im37q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.928062, -0.206251, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ylms4"]
+resource_name = "Wiggle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2.63902, -4),
+"update": 0,
+"values": [Vector3(0.928062, -0.206251, 0), Vector3(1.73793, -0.206251, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_upqfi"]
+_data = {
+"RESET": SubResource("Animation_im37q"),
+"Wiggle": SubResource("Animation_ylms4")
+}
+
+[sub_resource type="Gradient" id="Gradient_g45su"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6ampj"]
+gradient = SubResource("Gradient_g45su")
+width = 2
+
+[sub_resource type="Animation" id="Animation_rtggf"]
+resource_name = "PBR_Settings"
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PBR Sphere:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 1.5, 2, 2.5, 3, 7, 7.2, 11, 11.2, 13, 13.1, 15),
+"transitions": PackedFloat32Array(-3.4822, -3.4822, -3.4822, -3.4822, -3.4822, -3.4822, -3.4822, -3.4822, -1.86607, -3.4822, -3.4822, -3.4822),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.141176, 0.435294, 0.552941, 1), Color(0.15, 0.15, 0.15, 1), Color(0.4, 0.4, 0.4, 1), Color(0.956863, 0.505882, 0.121569, 1), Color(0.956863, 0.505882, 0.121569, 1), Color(0.141176, 0.435294, 0.552941, 1), Color(0.141176, 0.435294, 0.552941, 1), Color(0.141176, 0.435294, 0.552941, 1), Color(0.141176, 0.435294, 0.54902, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.0392157)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PBR Sphere:surface_material_override/0:metallic")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 3, 5, 5.2),
+"transitions": PackedFloat32Array(-2.14355, -2.14355, -2.14355, -2.14355),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PBR Sphere:surface_material_override/0:roughness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 5, 5.2, 7, 7.2, 11, 11.2, 13, 15),
+"transitions": PackedFloat32Array(-2.14355, -2.14355, -2.14355, -2.14355, -2.14355, -2.14355, -2.14355, -2.14355, -2.14355),
+"update": 0,
+"values": [0.35, 0.35, 0.0, 1.0, 0.8, 0.8, 0.0, 0.0, 0.05]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PBR Sphere:surface_material_override/0:normal_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 7, 9, 9.2, 13),
+"transitions": PackedFloat32Array(-2.14355, -2.14355, -2.14355, -2.14355, -2.14355),
+"update": 0,
+"values": [0.0, 0.0, 2.45, 0.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hider:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PBR Sphere:surface_material_override/0:subsurf_scatter_strength")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 9, 11, 11.2),
+"transitions": PackedFloat32Array(-2.14355, -2.14355, -2.14355, -2.14355),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PBR Sphere:surface_material_override/0:refraction_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1, 13, 15),
+"transitions": PackedFloat32Array(-2.14355, -2.14355, -2.14355),
+"update": 0,
+"values": [0.0, 0.0, 0.05]
+}
+
+[sub_resource type="Animation" id="Animation_aksiw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PBR Sphere:surface_material_override/0:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.141176, 0.435294, 0.552941, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PBR Sphere:surface_material_override/0:metallic")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PBR Sphere:surface_material_override/0:roughness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.35]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PBR Sphere:surface_material_override/0:normal_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hider:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PBR Sphere:surface_material_override/0:subsurf_scatter_strength")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PBR Sphere:surface_material_override/0:refraction_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_43wti"]
+_data = {
+"PBR_Settings": SubResource("Animation_rtggf"),
+"RESET": SubResource("Animation_aksiw")
+}
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_001rp"]
+radius = 0.25
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l2df0"]
+shading_mode = 0
+albedo_color = Color(0.0627451, 0.772549, 1, 1)
+
+[sub_resource type="Animation" id="Animation_5nn0s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.5, 0, -1)]
+}
+
+[sub_resource type="Animation" id="Animation_kydex"]
+resource_name = "Wiggle"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(-2.46229, -2.46229),
+"update": 0,
+"values": [Vector3(-0.5, 0, -1), Vector3(0.5, 0, -1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_15q4t"]
+_data = {
+"RESET": SubResource("Animation_5nn0s"),
+"Wiggle": SubResource("Animation_kydex")
+}
+
+[sub_resource type="SphereMesh" id="SphereMesh_ng4ty"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yuyws"]
+frequency = 0.0125
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vsp0s"]
+as_normal_map = true
+noise = SubResource("FastNoiseLite_yuyws")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bqsh"]
+transparency = 1
+albedo_color = Color(0.141176, 0.435294, 0.552941, 1)
+roughness = 0.35
+emission_enabled = true
+emission_energy_multiplier = 0.0
+normal_enabled = true
+normal_scale = 0.0
+normal_texture = SubResource("NoiseTexture2D_vsp0s")
+anisotropy_enabled = true
+subsurf_scatter_enabled = true
+subsurf_scatter_transmittance_enabled = true
+subsurf_scatter_transmittance_depth = 5.019
+subsurf_scatter_transmittance_boost = 1.0
+refraction_enabled = true
+refraction_scale = 0.0
+
+[node name="Slide" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Utils" type="Node" parent="."]
+
+[node name="Annotations" type="Window" parent="Utils"]
+position = Vector2i(0, 36)
+size = Vector2i(1280, 720)
+visible = false
+extend_to_title = true
+content_scale_mode = 1
+content_scale_aspect = 4
+script = ExtResource("1_uombu")
+
+[node name="Control" type="Control" parent="Utils/Annotations"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Utils/Annotations/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fuj5r")
+
+[node name="HSeparator" type="HSeparator" parent="Utils/Annotations/Control"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 150.0
+offset_bottom = 156.0
+grow_horizontal = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_s5fn8")
+
+[node name="MiniMap" type="TextureRect" parent="Utils/Annotations/Control"]
+layout_mode = 1
+offset_right = 300.0
+offset_bottom = 150.0
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Clock" type="Label" parent="Utils/Annotations/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.670588, 0.670588, 0.670588, 1)
+theme_override_font_sizes/font_size = 30
+text = "00:00"
+script = ExtResource("2_kwb78")
+
+[node name="MarginContainer" type="MarginContainer" parent="Utils/Annotations/Control"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 175.0
+offset_bottom = 244.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="Notes" type="Label" parent="Utils/Annotations/Control/MarginContainer"]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_reetd")
+theme_override_font_sizes/font_size = 35
+text = "Bien commençons. Merci d’être présent à cette présentation qui abordera"
+autowrap_mode = 3
+script = ExtResource("4_xskki")
+
+[node name="Pages" type="Label" parent="Utils/Annotations/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -112.0
+offset_bottom = 55.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_fonts/font = ExtResource("3_reetd")
+theme_override_font_sizes/font_size = 40
+text = "05/80"
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("5_p1gxv")
+
+[node name="ViewportRenderer" type="Node" parent="Utils" node_paths=PackedStringArray("rect")]
+script = ExtResource("6_430xn")
+rect = NodePath("../Annotations/Control/MiniMap")
+
+[node name="FullscreenToggle" type="Node" parent="Utils"]
+script = ExtResource("7_6ryu1")
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("8_wa3dj")
+
+[node name="Titre" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Intro/Titre/MargeTitre/Titre")
+transition = 4
+ease = 1
+
+[node name="Note" type="Node" parent="Timeline/Titre" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Bien commençons. Merci d’être présent à cette présentation qui abordera
+
+Les techniques de rendu des différents aspects de la lumière dans le jeu vidéo. En d’autre terme, « Comment qu’on fait qu’une image qu’elle est belle »"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="SousTitre" type="Node" parent="Timeline/Titre" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../../Slides/Intro/Titre/Marge SousTitre/SousTitre")
+transition = 0
+
+[node name="SousTitre Letters" type="Node" parent="Timeline/Titre" node_paths=PackedStringArray("node")]
+script = ExtResource("11_vkka5")
+end_value = 75.0
+node = NodePath("../../../Slides/Intro/Titre/Marge SousTitre/SousTitre")
+property = "visible_characters"
+duration = 0.75
+delay = 4.0
+transition = 0
+
+[node name="Idle Auto Display" type="Node" parent="Timeline/Titre" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hidden_by_default = false
+hide_next_frame = false
+node = NodePath("../../../Slides/Intro/Idle")
+delay = 0.5
+transition = 4
+ease = 0
+
+[node name="Titre Auto Display" type="Node" parent="Timeline/Titre" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hidden_by_default = false
+hide_next_frame = false
+node = NodePath("../../../Slides/Intro/Titre")
+delay = 0.5
+transition = 4
+ease = 0
+
+[node name="C\'est Quoi (Earth Visible)" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Intro/Idle/SunEarthPivot/Slider/EarthPivot/Earth")
+delay = 0.5
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/C\'est Quoi (Earth Visible)" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Le phénomène physique qui nous donne accès à la vue. 
+Le phénomène qui permet au voyant de comprendre leurs environnement.
+
+C’est un phénomène qui à une importance biologique culturelle et scientifique
+
+Quand est il du monde virtuelle"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Sun Scale" type="Node" parent="Timeline/C\'est Quoi (Earth Visible)" node_paths=PackedStringArray("node")]
+script = ExtResource("12_0q8tg")
+end_value = Vector2(0.5, 0.5)
+node = NodePath("../../../Slides/Intro/Idle/SunEarthPivot/Slider/SunPivot")
+property = "scale"
+duration = 1.0
+transition = 4
+
+[node name="Earth Scale" type="Node" parent="Timeline/C\'est Quoi (Earth Visible)" node_paths=PackedStringArray("node")]
+script = ExtResource("12_0q8tg")
+end_value = Vector2(0.5, 0.5)
+node = NodePath("../../../Slides/Intro/Idle/SunEarthPivot/Slider/EarthPivot")
+property = "scale"
+duration = 1.0
+transition = 4
+
+[node name="SliderPosition" type="Node" parent="Timeline/C\'est Quoi (Earth Visible)" node_paths=PackedStringArray("node")]
+script = ExtResource("12_0q8tg")
+end_value = Vector2(-150, 0)
+node = NodePath("../../../Slides/Intro/Idle/SunEarthPivot/Slider")
+property = "position"
+duration = 1.0
+transition = 4
+
+[node name="AutoHide" type="Node" parent="Timeline/C\'est Quoi (Earth Visible)" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hidden_by_default = false
+node = NodePath("../../../Slides/Intro/Idle")
+transition = 4
+ease = 0
+
+[node name="Jeu Vidéo" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Intro/Jeu Vidéo")
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/Jeu Vidéo" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Mais quand est il du monde virtuel : le jeu vidéo"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Idle Scale" type="Node" parent="Timeline/Jeu Vidéo" node_paths=PackedStringArray("node")]
+script = ExtResource("12_0q8tg")
+end_value = Vector2(3, 3)
+node = NodePath("../../../Slides/Intro/Idle/SunEarthPivot")
+property = "scale"
+duration = 1.0
+transition = 4
+ease = 0
+
+[node name="Controller Scale" type="Node" parent="Timeline/Jeu Vidéo" node_paths=PackedStringArray("node")]
+script = ExtResource("12_0q8tg")
+end_value = Vector2(1, 1)
+node = NodePath("../../../Slides/Intro/Jeu Vidéo/ControllerPivot")
+property = "scale"
+transition = 4
+ease = 0
+
+[node name="Émotions" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../Slides/Intro/Émotions")
+transition = 4
+
+[node name="Note" type="Node" parent="Timeline/Émotions" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Tout comme dans la vie réelle, la lumière est un facteur d’émotion.
+Un changement d’éclairage peut faire passer un sentiment de sécurité à la peur.
+"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Creppy" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../Slides/Intro/Émotions/Corridor Creppy")
+duration = 1.0
+transition = 4
+
+[node name="Note" type="Node" parent="Timeline/Creppy" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "C’est également un très bon moyen de communiquer des informations au joueurs. 
+
+Comme par exemple un danger imminent d’une alarme"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Danger" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Intro/Émotions/Danger Mask")
+duration = 0.0
+transition = 4
+
+[node name="Note" type="Node" parent="Timeline/Danger" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "C'est donc très utile dans le jeu vidéo.
+
+Mais comment est ce qu'on le simule ?
+
+Pour savoir ça, on vas reprendre quelque tèrmes pour que tout le monde soit sur la même page "
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Camera Animation" type="Node" parent="Timeline/Danger" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+node = NodePath("../../../Camera_Animation")
+duration = 0.1
+transition = 0
+
+[node name="Point Technique" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../Slides/Intro/RastVsRt")
+transition = 4
+
+[node name="Note" type="Node" parent="Timeline/Point Technique" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Il exsite deux mode de rendu principeaux dans l'imagerie numérique.
+
+La rastérisation qui consiste à projeter la géométrie le la scène sur l'écran, puis de calculer pour chaque triangle l'illumination. C'est très rapide mais ça peut poser problème pour les information hors champs.
+
+Le lancer de rayon qui consiste à simuller des photons en lançant des milliers de rayons dans la scène pour chaque pixel de l'écran. C'est très réaliste mais c'est très lent à calculer. Méthode Monte-Carlo"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Hide Émotions" type="Node" parent="Timeline/Point Technique" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hidden_by_default = false
+hide_next_frame = false
+node = NodePath("../../../Slides/Intro/Émotions")
+transition = 4
+
+[node name="Camera Animation" type="Node" parent="Timeline/Point Technique" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 1.0
+node = NodePath("../../../Camera_Animation")
+duration = 2.0
+transition = 0
+
+[node name="Rastérisation Animation" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 2.0
+node = NodePath("../../3D/RastVsRt/RvR_Animation")
+duration = 3.0
+transition = 0
+
+[node name="RayTracing Animation" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 4.0
+node = NodePath("../../3D/RastVsRt/RvR_Animation")
+duration = 2.0
+transition = 0
+
+[node name="Statique vs Dynamique" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hidden_by_default = false
+node = NodePath("../../Slides/Intro/RastVsRt")
+transition = 4
+ease = 1
+
+[node name="Note" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "L'éclairage d'un jeu vidéo peut être statique ou dynamique.
+L'éclairage dynamique est plus flexible et peut bouger dans le temps. Mais est long à calculer
+L'éclairage statique est pré calculé donc plus performant et généralement plus qualitatif mais beaucoup moins flexible
+
+On cherche toujours à atteindre un rapport qualité performance  
+
+Maintenant qu'on à ça parlons en des différents aspects de la lumière"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Camera Animation" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 2.0
+node = NodePath("../../../Camera_Animation")
+duration = 2.0
+transition = 0
+
+[node name="Rast Render 1" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hidden_by_default = false
+node = NodePath("../../../3D/RastVsRt/Rastérisation/Triangle_1_Render")
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Rast Render 2" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hidden_by_default = false
+node = NodePath("../../../3D/RastVsRt/Rastérisation/Triangle_2_Render")
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Rast Camera" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../../3D/RastVsRt/Rastérisation/CameraLine")
+property = "color"
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Rast Sun" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../../3D/RastVsRt/Rastérisation/Sun")
+property = "modulate"
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Ray Camera" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../../3D/RastVsRt/Lancer De rayons/CameraLine")
+property = "color"
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Ray 1" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../../3D/RastVsRt/Lancer De rayons/CameraLine/Ray1/Renderer1")
+property = "color"
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Ray 2" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../../3D/RastVsRt/Lancer De rayons/CameraLine/Ray2/Renderer2")
+property = "color"
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Ray 3" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../../3D/RastVsRt/Lancer De rayons/CameraLine/Ray3/Renderer3")
+property = "color"
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Ray Sun" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../../3D/RastVsRt/Lancer De rayons/Sun")
+property = "modulate"
+duration = 1.5
+transition = 4
+ease = 1
+
+[node name="Real Sun" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("15_c1s6k")
+end_value = Vector3(-1.03498, 8.13673, -1.10305)
+node = NodePath("../../../3D/Sun")
+property = "rotation"
+duration = 2.0
+delay = 3.0
+
+[node name="Slide" type="Node" parent="Timeline/Statique vs Dynamique" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../../Slides/Intro/Statique Vs Dynamique")
+transition = 4
+
+[node name="Résumé" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../Slides/Résumé")
+delay = 0.5
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/Résumé" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "On commencera par les materiaux des surfaces.
+Puis la ombres portés
+L'éclairage environemental
+Un petit adendum
+Et les possibles futurs du rendu en temps réel"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Camera Animation" type="Node" parent="Timeline/Résumé" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 3.0
+node = NodePath("../../../Camera_Animation")
+duration = 1.0
+transition = 0
+
+[node name="Materiaux" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Materiaux Titre")
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/Materiaux" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Donc, les matériaux.
+C'est les materiaux qui contrôlent l'aspect des objet dans leurs ensemble.
+Il est donc crucial de les simuler fidèlement pour obtenir un rendu 3D convenable"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Résumé" type="Node" parent="Timeline/Materiaux" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+node = NodePath("../../../Slides/Résumé")
+transition = 4
+
+[node name="Camera Animation" type="Node" parent="Timeline/Materiaux" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 4.0
+node = NodePath("../../../Camera_Animation")
+duration = 1.0
+transition = 0
+
+[node name="Ombrage Originaux" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Modèle Ombrage Originaux")
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/Ombrage Originaux" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Lambert: face individuelle, réfléxions diffuses (sufaces mattes)
+
+Gouraud:  lissage des faces, calcul lumière par vertex (sommet), interpolation des couleurs
+
+Phong: Calcul lumière par pixel, interpolation des normales, ajout des réfléxions spéculaire (surfaces brillantes)
+
+L'évolution de ces modèles à permis d'obtenir des images de très bonnes qualité mais sont tombées en désuétude au profit d'un nouveau modèle de rendu"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Camera Animation" type="Node" parent="Timeline/Ombrage Originaux" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 5.0
+node = NodePath("../../../Camera_Animation")
+duration = 2.0
+transition = 0
+
+[node name="Modèles" type="Node" parent="Timeline/Ombrage Originaux" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../../Slides/Materiaux/Modèle Ombrage Originaux/Modèles")
+duration = 1.0
+delay = 1.5
+transition = 4
+ease = 0
+
+[node name="PBR" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/PBR")
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Le physically based Rendering ou PBR est une aproche du rendu qui ce base sur des données et équations réelles pour obtenir des rendus physiquement plausible.
+Contrairement au modèles précédents basés sur des observations.
+Le PBR utilise donc des fonction spécifiqueque qui sont : des Fonctions de Diffusion Bidirectionelles  "
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Camera Animation" type="Node" parent="Timeline/PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 6.0
+node = NodePath("../../../Camera_Animation")
+duration = 1.0
+transition = 0
+
+[node name="Book" type="Node" parent="Timeline/PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../../Slides/Materiaux/PBR/Book")
+delay = 0.5
+transition = 4
+ease = 0
+
+[node name="Ray Animation Reset" type="Node" parent="Timeline/PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+node = NodePath("../../../3D/BXDF/Rays Animation")
+duration = 1.0
+transition = 0
+
+[node name="BXDF" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../Slides/Materiaux/BXDF")
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/BXDF" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Ces fonction permettent de calculer la distribution des rayons qui rebondissent sur une surface.
+Cette fonction est dite Bidirectionnele car permet d'obtenir la distribution dans deux angles, le zénith et l'azimut"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Camera Animation" type="Node" parent="Timeline/BXDF" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 7.0
+node = NodePath("../../../Camera_Animation")
+duration = 1.0
+transition = 0
+
+[node name="Ray Animation" type="Node" parent="Timeline/BXDF" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 1.5
+node = NodePath("../../../3D/BXDF/Rays Animation")
+duration = 1.5
+delay = 2.0
+transition = 0
+
+[node name="Question Légende" type="Node" parent="Timeline/BXDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Question")
+duration = 0.25
+delay = 1.5
+transition = 4
+ease = 0
+
+[node name="Title" type="Node" parent="Timeline/BXDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hidden_by_default = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Fonc Dist Bidir")
+transition = 4
+ease = 0
+
+[node name="BRDF" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/BXDF/BRDF")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "La fonction principale est celle de réfléctance ou BRDF qui décrit les materiaux opaques.
+Cette fonction effectue les calculs pour les reflets diffus et spéculaires"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Camera Animation" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 8.0
+node = NodePath("../../../Camera_Animation")
+duration = 1.0
+transition = 0
+
+[node name="Question Légende" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Question")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Unhide BXDF Spere" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hidden_by_default = false
+hide_next_frame = false
+node = NodePath("../../../3D/BXDF/Rays/BXDF Hider")
+transition = 4
+ease = 0
+
+[node name="Inci Légende" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Inci")
+delay = 0.75
+transition = 4
+ease = 0
+
+[node name="Spec Légende" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Spec")
+delay = 1.25
+transition = 4
+ease = 0
+
+[node name="Diff Légende" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Diff")
+delay = 1.25
+transition = 4
+ease = 0
+
+[node name="Ray Animation" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 2.5
+node = NodePath("../../../3D/BXDF/Rays Animation")
+duration = 2.0
+transition = 0
+
+[node name="BXDF Albedo" type="Node" parent="Timeline/BRDF" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(0.180392, 0.552941, 0.690196, 1)
+node = NodePath("../../../3D/BXDF/Rays/BXDFSphere")
+property = "surface_material_override/0:albedo_color"
+
+[node name="BTDF" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/BXDF/BTDF")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/BTDF" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "La fonction de transmitance ou BRDF qui décrit les materiaux transparant .
+Cette fonction effectue les calculs de réfraction de la lumière."
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Spec Légende" type="Node" parent="Timeline/BTDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Spec")
+transition = 4
+ease = 0
+
+[node name="Diff Légende" type="Node" parent="Timeline/BTDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Diff")
+transition = 4
+ease = 0
+
+[node name="Transm Légende" type="Node" parent="Timeline/BTDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Transm")
+transition = 4
+ease = 0
+
+[node name="Ray Animation" type="Node" parent="Timeline/BTDF" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 3.5
+node = NodePath("../../../3D/BXDF/Rays Animation")
+duration = 1.0
+transition = 0
+
+[node name="BXDF Albedo" type="Node" parent="Timeline/BTDF" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(0.866667, 0.866667, 0.866667, 0.172549)
+node = NodePath("../../../3D/BXDF/Rays/BXDFSphere")
+property = "surface_material_override/0:albedo_color"
+
+[node name="BSDF" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/BXDF/BSDF")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/BSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "La fonction de dispertion de la lumière ou BSDF qui décrit les materiaux transparant .
+Cette fonction Est l'ajout des deux fonction précédentes"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Spec Légende" type="Node" parent="Timeline/BSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Spec")
+transition = 4
+ease = 0
+
+[node name="Diff Légende" type="Node" parent="Timeline/BSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Diff")
+transition = 4
+ease = 0
+
+[node name="Ray Animation" type="Node" parent="Timeline/BSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 4.0
+node = NodePath("../../../3D/BXDF/Rays Animation")
+transition = 0
+
+[node name="BXDF Albedo" type="Node" parent="Timeline/BSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("14_8vbng")
+end_value = Color(0.180392, 0.552941, 0.690196, 1)
+node = NodePath("../../../3D/BXDF/Rays/BXDFSphere")
+property = "surface_material_override/0:albedo_color"
+
+[node name="BSSDF" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/BXDF/BSSDF")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/BSSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Et enfin, si l'on veut être fancy et afficher des matériaux translucides, il reste la fonction de dispertion translucide de la lumière ou BSSDF.
+Cette fonction calcul les rebonds de la lumière à l'interieur des matériaux.
+
+Elle est très importante pour le rendu de la peau, de la cire, de la neige et de la glace
+
+Comme vous pouvez l'imaginer, utilsier des fonctions ésothériques pour faire de l'art est un peu compliqué. 
+
+Donc à la place, on à créé des matériaux au propriété plus compréensibles."
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Transl Légende" type="Node" parent="Timeline/BSSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+hide_next_frame = false
+node = NodePath("../../../Slides/Materiaux/BXDF/Légende/Transl")
+transition = 4
+ease = 0
+
+[node name="Ray Animation" type="Node" parent="Timeline/BSSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 5.0
+node = NodePath("../../../3D/BXDF/Rays Animation")
+duration = 1.0
+transition = 0
+
+[node name="BXDF SSR" type="Node" parent="Timeline/BSSDF" node_paths=PackedStringArray("node")]
+script = ExtResource("11_vkka5")
+end_value = 1.0
+node = NodePath("../../../3D/BXDF/Rays/BXDFSphere")
+property = "surface_material_override/0:subsurf_scatter_strength"
+
+[node name="Materiaux PBR" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Materiaux PBR")
+transition = 4
+ease = 0
+
+[node name="Note" type="Node" parent="Timeline/Materiaux PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("10_o6yj2")
+end_value = "Les materiaux PBR
+
+Ils comporte des paramètres de matériaux physiques pour rendre leurs utilisation plus simple
+ 
+Exemples dans les moteurs. Ils ont des paramètres peu ou prou similaires.
+
+Regardons d'un peu plus près ces paramètres"
+node = NodePath("../../../Utils/Annotations/Control/MarginContainer/Notes")
+
+[node name="Images" type="Node" parent="Timeline/Materiaux PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../../Slides/Materiaux/Materiaux PBR/Titre/Images")
+delay = 0.5
+transition = 4
+ease = 0
+
+[node name="Camera Animation" type="Node" parent="Timeline/Materiaux PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 9.0
+node = NodePath("../../../Camera_Animation")
+duration = 1.0
+transition = 0
+
+[node name="Inci Légende Hide" type="Node" parent="Timeline/Materiaux PBR/Camera Animation" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../../Slides/Materiaux/BXDF/Légende/Inci")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Spec Légende Hide" type="Node" parent="Timeline/Materiaux PBR/Camera Animation" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../../Slides/Materiaux/BXDF/Légende/Spec")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Diff Légende Hide" type="Node" parent="Timeline/Materiaux PBR/Camera Animation" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../../Slides/Materiaux/BXDF/Légende/Diff")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Transm Légende Hide" type="Node" parent="Timeline/Materiaux PBR/Camera Animation" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../../Slides/Materiaux/BXDF/Légende/Transm")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Transl Légende Hide" type="Node" parent="Timeline/Materiaux PBR/Camera Animation" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+color = Color(1, 1, 1, 0)
+hide_next_frame = false
+node = NodePath("../../../../Slides/Materiaux/BXDF/Légende/Transl")
+duration = 0.25
+transition = 4
+ease = 0
+
+[node name="Settings Animation Reset" type="Node" parent="Timeline/Materiaux PBR" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+
+[node name="Albedo" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/Albédo")
+transition = 4
+ease = 0
+
+[node name="Camera Animation" type="Node" parent="Timeline/Albedo" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 10.0
+node = NodePath("../../../Camera_Animation")
+duration = 1.0
+transition = 0
+
+[node name="Settings Animation" type="Node" parent="Timeline/Albedo" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 3.0
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+duration = 5.0
+
+[node name="Metalic" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/Métalique")
+transition = 4
+ease = 0
+
+[node name="Settings Animation" type="Node" parent="Timeline/Metalic" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 5.0
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+duration = 3.0
+
+[node name="Roughness" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/Rugosité")
+transition = 4
+ease = 0
+
+[node name="Settings Animation" type="Node" parent="Timeline/Roughness" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 7.0
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+duration = 3.0
+
+[node name="Normal" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/Normal Map")
+transition = 4
+ease = 0
+
+[node name="Settings Animation" type="Node" parent="Timeline/Normal" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 9.0
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+duration = 3.0
+
+[node name="SSS" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/SSS")
+transition = 4
+ease = 0
+
+[node name="Settings Animation" type="Node" parent="Timeline/SSS" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 11.0
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+duration = 3.0
+
+[node name="Alpha" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/Alpha")
+transition = 4
+ease = 0
+
+[node name="Settings Animation" type="Node" parent="Timeline/Alpha" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 13.0
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+duration = 3.0
+
+[node name="IOR" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/Réfraction")
+transition = 4
+ease = 0
+
+[node name="Settings Animation" type="Node" parent="Timeline/IOR" node_paths=PackedStringArray("node")]
+script = ExtResource("13_bfa2e")
+end_value = 15.0
+node = NodePath("../../../3D/PBR Material/PBR Settings")
+duration = 3.0
+
+[node name="Others" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Materiaux/Paramètres/Autres")
+transition = 4
+ease = 0
+
+[node name="Ombres" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Ombres Portées/Ombres Titre")
+transition = 4
+ease = 0
+
+[node name="Éclérage" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Éclairage Environemental/Éclairage Titre")
+transition = 4
+ease = 0
+
+[node name="Aspects" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("9_15ukd")
+node = NodePath("../../Slides/Autres Aspects/Aspects Titre")
+transition = 4
+ease = 0
+
+[node name="Slides" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("16_7trcd")
+
+[node name="Intro" type="Control" parent="Slides"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Idle" type="Control" parent="Slides/Intro"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SunEarthPivot" type="Control" parent="Slides/Intro/Idle"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Slider" type="Control" parent="Slides/Intro/Idle/SunEarthPivot"]
+anchors_preset = 0
+offset_right = 300.0
+
+[node name="SunPivot" type="Control" parent="Slides/Intro/Idle/SunEarthPivot/Slider"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+
+[node name="Sun" type="TextureRect" parent="Slides/Intro/Idle/SunEarthPivot/Slider/SunPivot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_vikon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EarthPivot" type="Control" parent="Slides/Intro/Idle/SunEarthPivot/Slider"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Earth" type="TextureRect" parent="Slides/Intro/Idle/SunEarthPivot/Slider/EarthPivot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_0wn5d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContinentPivot" type="Control" parent="Slides/Intro/Idle/SunEarthPivot/Slider/EarthPivot/Earth"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Continents" type="TextureRect" parent="Slides/Intro/Idle/SunEarthPivot/Slider/EarthPivot/Earth/ContinentPivot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_8yat2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rotation" type="AnimationPlayer" parent="Slides/Intro/Idle/SunEarthPivot"]
+libraries = {
+"": SubResource("AnimationLibrary_nn070")
+}
+autoplay = "Rotation"
+
+[node name="Titre" type="Control" parent="Slides/Intro"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Intro/Titre"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Intro/Titre/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b]Aspects de la lumière dans le 
+[color=\"f4811f\"]jeu vidéo[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Marge SousTitre" type="MarginContainer" parent="Slides/Intro/Titre"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -102.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 35
+
+[node name="SousTitre" type="Label" parent="Slides/Intro/Titre/Marge SousTitre"]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34902, 0.6, 0.690196, 1)
+theme_override_fonts/font = ExtResource("3_reetd")
+theme_override_font_sizes/font_size = 26
+text = "Comment qu'est ce qu'on fait qu'une image qu'une image qu'elle est bien"
+autowrap_mode = 3
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Jeu Vidéo" type="Control" parent="Slides/Intro"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControllerPivot" type="Control" parent="Slides/Intro/Jeu Vidéo"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.261799
+scale = Vector2(0.8, 0.8)
+
+[node name="Controller" type="TextureRect" parent="Slides/Intro/Jeu Vidéo/ControllerPivot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("20_mdncx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Controller Wiggle" type="AnimationPlayer" parent="Slides/Intro/Jeu Vidéo/ControllerPivot"]
+libraries = {
+"": SubResource("AnimationLibrary_cbaki")
+}
+autoplay = "Wiggle"
+speed_scale = 1.3
+
+[node name="Émotions" type="Control" parent="Slides/Intro"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Intro/Émotions"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Intro/Émotions/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b]Vecteur [color=\"f4811f\"]émotionnel et informatif[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Corridor Normal" type="TextureRect" parent="Slides/Intro/Émotions"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -622.0
+offset_top = -211.0
+offset_right = 622.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("21_uppd1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Corridor Creppy" type="TextureRect" parent="Slides/Intro/Émotions"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -622.0
+offset_top = -211.0
+offset_right = 622.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("22_ddnvq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Danger Mask" type="Control" parent="Slides/Intro/Émotions"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Corridor Danger" type="TextureRect" parent="Slides/Intro/Émotions/Danger Mask"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -622.0
+offset_top = -211.0
+offset_right = 622.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("23_tllyg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Flicker" type="AnimationPlayer" parent="Slides/Intro/Émotions/Danger Mask/Corridor Danger"]
+libraries = {
+"": SubResource("AnimationLibrary_pr0y1")
+}
+autoplay = "Flocker"
+speed_scale = 0.75
+
+[node name="RastVsRt" type="Control" parent="Slides/Intro"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Intro/RastVsRt"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Intro/RastVsRt/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Rastérisation[/color] [color=\"d9d9dc\"]-[/color] [color=\"f4811f\"]Lancer de rayons[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Statique Vs Dynamique" type="Control" parent="Slides/Intro"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Intro/Statique Vs Dynamique"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Intro/Statique Vs Dynamique/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Dynamique[/color] [color=\"d9d9dc\"]-[/color] [color=\"f4811f\"]Statique[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Résumé" parent="Slides" instance=ExtResource("24_26umc")]
+visible = false
+layout_mode = 1
+title = "Résumé"
+sections = Array[String](["Les matériaux des surfaces", "Les ombres portées", "L'éclérage envoronnemental", "Autres aspects", "Futur"])
+
+[node name="Materiaux" type="Control" parent="Slides"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Materiaux Titre" parent="Slides/Materiaux" instance=ExtResource("25_jncj2")]
+visible = false
+layout_mode = 1
+title = "Les materiaux des surfaces"
+description = "Contrôler l'aspect des objets"
+
+[node name="Modèle Ombrage Originaux" type="Control" parent="Slides/Materiaux"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/Modèle Ombrage Originaux"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Modèle Ombrage Originaux/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Modèles d'ombrage[/color] [color=\"d9d9dc\"]-[/color] [color=\"f4811f\"]Originaux[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Modèles" type="Control" parent="Slides/Materiaux/Modèle Ombrage Originaux"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Labert" type="Label" parent="Slides/Materiaux/Modèle Ombrage Originaux/Modèles"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -504.0
+offset_top = 130.0
+offset_right = -287.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Lambert"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Date" type="Label" parent="Slides/Materiaux/Modèle Ombrage Originaux/Modèles/Labert"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.5
+offset_top = -1.99988
+offset_right = 108.5
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34902, 0.6, 0.690196, 1)
+theme_override_fonts/font = ExtResource("26_i0rdg")
+theme_override_font_sizes/font_size = 40
+text = "1760"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gouraud" type="Label" parent="Slides/Materiaux/Modèle Ombrage Originaux/Modèles"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = 130.0
+offset_right = 114.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Gouraud
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Date" type="Label" parent="Slides/Materiaux/Modèle Ombrage Originaux/Modèles/Gouraud"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -108.5
+offset_top = 54.0
+offset_right = 108.5
+offset_bottom = 166.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.34902, 0.6, 0.690196, 1)
+theme_override_fonts/font = ExtResource("26_i0rdg")
+theme_override_font_sizes/font_size = 40
+text = "1971"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Phong" type="Label" parent="Slides/Materiaux/Modèle Ombrage Originaux/Modèles"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 288.0
+offset_top = 130.0
+offset_right = 505.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Phong"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Date" type="Label" parent="Slides/Materiaux/Modèle Ombrage Originaux/Modèles/Phong"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -108.5
+offset_top = 54.0
+offset_right = 108.5
+offset_bottom = 166.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.34902, 0.6, 0.690196, 1)
+theme_override_fonts/font = ExtResource("26_i0rdg")
+theme_override_font_sizes/font_size = 40
+text = "1973"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PBR" type="Control" parent="Slides/Materiaux"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/PBR"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/PBR/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b]Physically Based Rendering[/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Book" type="TextureRect" parent="Slides/Materiaux/PBR"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -622.0
+offset_top = -211.0
+offset_right = 622.0
+offset_bottom = 312.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("27_qt8sr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BXDF" type="Control" parent="Slides/Materiaux"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fonc Dist Bidir" type="Control" parent="Slides/Materiaux/BXDF"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/Fonc Dist Bidir"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/Fonc Dist Bidir/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"60\"][b][color=\"246f8d\"]Fonctions de Diffusion [color=\"f4811f\"]Bidirectionelle[/color][/color][/b] "
+fit_content = true
+scroll_active = false
+
+[node name="BRDF" type="Control" parent="Slides/Materiaux/BXDF"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BRDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BRDF/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"43\"][b][color=\"246f8d\"]Bidirectional [color=\"f4811f\"]Reflectance[/color] Distribution Function[/color][/b] "
+fit_content = true
+scroll_active = false
+
+[node name="Marge Sous Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BRDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 369.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Sous Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BRDF/Marge Sous Titre"]
+layout_mode = 2
+theme_override_fonts/bold_font = ExtResource("3_reetd")
+bbcode_enabled = true
+text = "[font_size=\"43\"][u][b][color=\"5fb4d6\"]BRDF[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="BTDF" type="Control" parent="Slides/Materiaux/BXDF"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BTDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BTDF/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"43\"][b][color=\"246f8d\"]Bidirectional [color=\"f4811f\"]Transmitance [/color] Distribution Function[/color][/b] "
+fit_content = true
+scroll_active = false
+
+[node name="Marge Sous Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BTDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 369.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Sous Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BTDF/Marge Sous Titre"]
+layout_mode = 2
+theme_override_fonts/bold_font = ExtResource("3_reetd")
+bbcode_enabled = true
+text = "[font_size=\"43\"][u][b][color=\"5fb4d6\"]BTDF[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="BSDF" type="Control" parent="Slides/Materiaux/BXDF"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BSDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BSDF/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"43\"][b][color=\"246f8d\"]Bidirectional [color=\"f4811f\"]Scattering[/color] Distribution Function[/color][/b] "
+fit_content = true
+scroll_active = false
+
+[node name="Marge Sous Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BSDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 369.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Sous Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BSDF/Marge Sous Titre"]
+layout_mode = 2
+theme_override_fonts/bold_font = ExtResource("3_reetd")
+bbcode_enabled = true
+text = "[font_size=\"43\"][u][b][color=\"5fb4d6\"]BSDF[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="BSSDF" type="Control" parent="Slides/Materiaux/BXDF"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BSSDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BSSDF/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"43\"][b][color=\"246f8d\"]Bidirectional [color=\"f4811f\"]Scattering-Surface[/color] Distribution Function[/color][/b] "
+fit_content = true
+scroll_active = false
+
+[node name="Marge Sous Titre" type="MarginContainer" parent="Slides/Materiaux/BXDF/BSSDF"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 369.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Sous Titre" type="RichTextLabel" parent="Slides/Materiaux/BXDF/BSSDF/Marge Sous Titre"]
+layout_mode = 2
+theme_override_fonts/bold_font = ExtResource("3_reetd")
+bbcode_enabled = true
+text = "[font_size=\"43\"][u][b][color=\"5fb4d6\"]BSSDF[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="Control" parent="Slides/Materiaux/BXDF"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Question" type="Label" parent="Slides/Materiaux/BXDF/Légende"]
+visible = false
+layout_mode = 0
+offset_left = 638.0
+offset_top = 298.0
+offset_right = 666.0
+offset_bottom = 372.0
+theme_override_colors/font_color = Color(0.960784, 0.509804, 0.12549, 1)
+theme_override_fonts/font = ExtResource("28_p47rt")
+theme_override_font_sizes/font_size = 52
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spec" type="Label" parent="Slides/Materiaux/BXDF/Légende"]
+visible = false
+layout_mode = 0
+offset_left = 512.0
+offset_top = 240.0
+offset_right = 654.0
+offset_bottom = 259.0
+theme_override_colors/font_color = Color(0.141176, 0.435294, 0.552941, 1)
+theme_override_fonts/font = ExtResource("29_lag2g")
+theme_override_font_sizes/font_size = 17
+text = "Réfléxion Spéculaire"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Inci" type="Label" parent="Slides/Materiaux/BXDF/Légende"]
+visible = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = 224.0
+offset_right = 198.0
+offset_bottom = 243.0
+theme_override_colors/font_color = Color(0.141176, 0.435294, 0.552941, 1)
+theme_override_fonts/font = ExtResource("29_lag2g")
+theme_override_font_sizes/font_size = 17
+text = "Rayon Incident"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Diff" type="Label" parent="Slides/Materiaux/BXDF/Légende"]
+visible = false
+layout_mode = 0
+offset_left = 115.0
+offset_top = 346.0
+offset_right = 257.0
+offset_bottom = 365.0
+theme_override_colors/font_color = Color(0.141176, 0.435294, 0.552941, 1)
+theme_override_fonts/font = ExtResource("29_lag2g")
+theme_override_font_sizes/font_size = 17
+text = "Réfléxions diffuses"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Transm" type="Label" parent="Slides/Materiaux/BXDF/Légende"]
+visible = false
+layout_mode = 0
+offset_left = 552.0
+offset_top = 520.0
+offset_right = 644.0
+offset_bottom = 539.0
+theme_override_colors/font_color = Color(0.141176, 0.435294, 0.552941, 1)
+theme_override_fonts/font = ExtResource("29_lag2g")
+theme_override_font_sizes/font_size = 17
+text = "Transmission"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Transl" type="Label" parent="Slides/Materiaux/BXDF/Légende"]
+visible = false
+layout_mode = 0
+offset_left = 440.0
+offset_top = 411.0
+offset_right = 532.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(0.372549, 0.847059, 0.996078, 1)
+theme_override_fonts/font = ExtResource("29_lag2g")
+theme_override_font_sizes/font_size = 17
+text = "Translucidité"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Materiaux PBR" type="Control" parent="Slides/Materiaux"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titre" type="Control" parent="Slides/Materiaux/Materiaux PBR"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marge Titre" type="MarginContainer" parent="Slides/Materiaux/Materiaux PBR/Titre"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Materiaux PBR/Titre/Marge Titre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"60\"][b][color=\"246f8d\"]Application des [color=\"f4811f\"]Matériaux PBR[/color][/color][/b] "
+fit_content = true
+scroll_active = false
+
+[node name="Images" type="HBoxContainer" parent="Slides/Materiaux/Materiaux PBR/Titre"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -442.0
+offset_top = -204.0
+offset_right = 442.0
+offset_bottom = 272.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Unreal Box" type="VBoxContainer" parent="Slides/Materiaux/Materiaux PBR/Titre/Images"]
+layout_mode = 2
+theme_override_constants/separation = -125
+
+[node name="TextureRect4" type="TextureRect" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Unreal Box"]
+custom_minimum_size = Vector2(203, 476)
+layout_mode = 2
+texture = ExtResource("30_bb63u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Software" type="Label" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Unreal Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "Unreal Engine"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Unity Box" type="VBoxContainer" parent="Slides/Materiaux/Materiaux PBR/Titre/Images"]
+layout_mode = 2
+theme_override_constants/separation = -125
+
+[node name="TextureRect3" type="TextureRect" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Unity Box"]
+custom_minimum_size = Vector2(289, 440)
+layout_mode = 2
+texture = ExtResource("31_t4np5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Software" type="Label" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Unity Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "Unity"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Godot Box" type="VBoxContainer" parent="Slides/Materiaux/Materiaux PBR/Titre/Images"]
+layout_mode = 2
+theme_override_constants/separation = -125
+
+[node name="TextureRect2" type="TextureRect" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Godot Box"]
+custom_minimum_size = Vector2(192, 468)
+layout_mode = 2
+texture = ExtResource("32_j6751")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Software" type="Label" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Godot Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "Godot"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Blender Box" type="VBoxContainer" parent="Slides/Materiaux/Materiaux PBR/Titre/Images"]
+layout_mode = 2
+theme_override_constants/separation = -125
+
+[node name="TextureRect" type="TextureRect" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Blender Box"]
+custom_minimum_size = Vector2(188, 464)
+layout_mode = 2
+texture = ExtResource("33_3ph5g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Software" type="Label" parent="Slides/Materiaux/Materiaux PBR/Titre/Images/Blender Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "Blender"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Paramètres" type="Control" parent="Slides/Materiaux"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Albédo" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Albédo"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/Albédo/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Albédo[/color] [color=\"d9d9dc\"]-[/color] [color=\"f4811f\"]Couleur intrinsèque[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Albédo"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/Albédo/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Albédo/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Albédo/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/Albédo/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Albédo"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Albédo/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/Albédo/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/Albédo/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Métalique" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Métalique"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/Métalique/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Aspect métalique [/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Métalique"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/Métalique/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Métalique/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Métalique/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/Métalique/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+text = "Métalique"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Métalique/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/Métalique/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/Métalique/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rugosité" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Rugosité"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/Rugosité/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Rugosité[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Rugosité"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/Rugosité/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Rugosité/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Rugosité/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/Rugosité/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Rugosité"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Rugosité/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/Rugosité/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/Rugosité/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Normal Map" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Normal Map"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/Normal Map/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Normale[/color] [color=\"d9d9dc\"]-[/color] [color=\"f4811f\"]Orientation[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Normal Map"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/Normal Map/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Normal Map/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Normal Map/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/Normal Map/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Normale"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Normal Map/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/Normal Map/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/Normal Map/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SSS" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/SSS"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/SSS/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Translucidité[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/SSS"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/SSS/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/SSS/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/SSS/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/SSS/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Translucidité"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/SSS/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/SSS/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/SSS/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Alpha" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Alpha"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/Alpha/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Opacité[/color] [color=\"d9d9dc\"]-[/color] [color=\"f4811f\"]Alpha[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Alpha"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/Alpha/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Alpha/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Alpha/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/Alpha/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 43
+text = "Opacité"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Alpha/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/Alpha/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/Alpha/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Réfraction" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Réfraction"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/Réfraction/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Indice de réfraction[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Réfraction"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/Réfraction/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Réfraction/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Réfraction/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/Réfraction/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 43
+text = "Opacité"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Réfraction/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/Réfraction/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/Réfraction/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "1.5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Autres" type="Control" parent="Slides/Materiaux/Paramètres"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MargeTitre" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Autres"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 319.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+
+[node name="Titre" type="RichTextLabel" parent="Slides/Materiaux/Paramètres/Autres/MargeTitre"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=\"70\"][b][color=\"246f8d\"]Autres paramètres[/color][/b]"
+fit_content = true
+scroll_active = false
+
+[node name="Légende" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Autres"]
+custom_minimum_size = Vector2(120, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Panel Background" type="Panel" parent="Slides/Materiaux/Paramètres/Autres/Légende"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ke30i")
+
+[node name="Panel Layout" type="HBoxContainer" parent="Slides/Materiaux/Paramètres/Autres/Légende/Panel Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin Nom" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Autres/Légende/Panel Background/Panel Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Nom" type="Label" parent="Slides/Materiaux/Paramètres/Autres/Légende/Panel Background/Panel Layout/Margin Nom"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Albédo"
+
+[node name="Margin Value" type="MarginContainer" parent="Slides/Materiaux/Paramètres/Autres/Légende/Panel Background/Panel Layout"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Couleur" type="Panel" parent="Slides/Materiaux/Paramètres/Autres/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvqno")
+
+[node name="Valeur" type="Label" parent="Slides/Materiaux/Paramètres/Autres/Légende/Panel Background/Panel Layout/Margin Value"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ombres Portées" type="Control" parent="Slides"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Ombres Titre" parent="Slides/Ombres Portées" instance=ExtResource("25_jncj2")]
+visible = false
+layout_mode = 1
+number = 2
+title = "Les ombres portées"
+description = "L'autre partie de la lumière"
+
+[node name="Éclairage Environemental" type="Control" parent="Slides"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Éclairage Titre" parent="Slides/Éclairage Environemental" instance=ExtResource("25_jncj2")]
+visible = false
+layout_mode = 1
+number = 3
+title = "L'éclairage environnemental"
+description = "Les rebonds de la lumière"
+
+[node name="Autres Aspects" type="Control" parent="Slides"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Aspects Titre" parent="Slides/Autres Aspects" instance=ExtResource("25_jncj2")]
+visible = false
+layout_mode = 1
+number = 4
+title = "D'autres aspects de la lumière"
+description = "Les petits détails qui embellisent nos images"
+
+[node name="Navigator" parent="." instance=ExtResource("34_bdpnx")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -328.0
+offset_top = -88.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Camera_Animation" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_jycp3")
+}
+
+[node name="3D" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="3D"]
+transform = Transform3D(0.610557, -0.622131, 0.490075, -0.455452, 0.230416, 0.859926, -0.647907, -0.748239, -0.142669, 0, 0, 0)
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 3.391
+shadow_reverse_cull_face = true
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.575
+
+[node name="CameraRig" type="Node3D" parent="3D"]
+
+[node name="Camera3D" type="Camera3D" parent="3D/CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, -2.98023e-08, 0, 2.98023e-08, 1, 0, 0, 0)
+fov = 24.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="3D"]
+environment = SubResource("Environment_5q5ax")
+
+[node name="RastVsRt" type="Node3D" parent="3D"]
+
+[node name="RvR_Animation" type="AnimationPlayer" parent="3D/RastVsRt"]
+root_node = NodePath("../../..")
+libraries = {
+"": SubResource("AnimationLibrary_yuaox")
+}
+autoplay = "MainAnimation"
+speed_scale = 0.0
+
+[node name="Rastérisation" type="Node3D" parent="3D/RastVsRt"]
+transform = Transform3D(0.746217, 0, 0, 0, 0.746217, 0, 0, 0, 0.746217, -1.66288, -0.953987, 0.672064)
+
+[node name="Triangle_1_Render" type="Node2D" parent="3D/RastVsRt/Rastérisation" node_paths=PackedStringArray("first", "middle", "end")]
+z_index = 1
+script = ExtResource("35_sejxp")
+first = NodePath("../Triangle_1/0")
+middle = NodePath("../Triangle_1/1")
+end = NodePath("../Triangle_1/2")
+color = Color(0.960784, 0.509804, 0.12549, 1)
+
+[node name="Triangle_2_Render" type="Node2D" parent="3D/RastVsRt/Rastérisation" node_paths=PackedStringArray("first", "middle", "end")]
+z_index = 1
+script = ExtResource("35_sejxp")
+first = NodePath("../Triangle_2/0")
+middle = NodePath("../Triangle_2/1")
+end = NodePath("../Triangle_2/2")
+color = Color(0.960784, 0.509804, 0.12549, 1)
+
+[node name="Sphere" parent="3D/RastVsRt/Rastérisation" instance=ExtResource("36_q5vof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.769291, 0, 0)
+
+[node name="Icosphere_001" parent="3D/RastVsRt/Rastérisation/Sphere" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_o2jjj")
+
+[node name="SpereEdges" parent="3D/RastVsRt/Rastérisation" instance=ExtResource("37_lcrd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.769291, 0, 0)
+
+[node name="Icosphere" parent="3D/RastVsRt/Rastérisation/SpereEdges" index="0"]
+material_override = SubResource("StandardMaterial3D_qejjw")
+
+[node name="Triangle_1" type="Node3D" parent="3D/RastVsRt/Rastérisation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.769291, 0, 0)
+
+[node name="0" parent="3D/RastVsRt/Rastérisation/Triangle_1" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135799, 0.273253, 0.417899)
+
+[node name="1" parent="3D/RastVsRt/Rastérisation/Triangle_1" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.373799, 0.232653, 0.271599)
+
+[node name="2" parent="3D/RastVsRt/Rastérisation/Triangle_1" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2197, 0.441053, 0.1596)
+
+[node name="Triangle_2" type="Node3D" parent="3D/RastVsRt/Rastérisation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.769291, 0, 0)
+
+[node name="0" parent="3D/RastVsRt/Rastérisation/Triangle_2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135799, 0.273253, 0.417899)
+
+[node name="1" parent="3D/RastVsRt/Rastérisation/Triangle_2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0839013, 0.441053, 0.258299)
+
+[node name="2" parent="3D/RastVsRt/Rastérisation/Triangle_2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2197, 0.441053, 0.1596)
+
+[node name="Ground" type="MeshInstance3D" parent="3D/RastVsRt/Rastérisation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.769291, -0.501205, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_dqg4q")
+skeleton = NodePath("")
+
+[node name="CameraLine" parent="3D/RastVsRt/Rastérisation" instance=ExtResource("39_7x2xc")]
+transform = Transform3D(-0.312962, 0, -1.21651, 0, 0.644, 0, 0.626143, 0, -0.60804, -2.33645, 0.0677403, -2.25667)
+color = Color(0.141176, 0.435294, 0.552941, 1)
+
+[node name="Empty" parent="3D/RastVsRt/Rastérisation/CameraLine" instance=ExtResource("38_a4die")]
+transform = Transform3D(1.0857, 0, -1.19209e-07, 0, 1.10161, 0, -2.98023e-08, 0, 0.783092, -0.326804, -0.297456, -0.794332)
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Empty2" parent="3D/RastVsRt/Rastérisation/CameraLine" instance=ExtResource("38_a4die")]
+transform = Transform3D(1.0857, 0, -1.19209e-07, 0, 1.10161, 0, -2.98023e-08, 0, 0.783092, 0.250383, -0.12926, -0.794332)
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Empty3" parent="3D/RastVsRt/Rastérisation/CameraLine" instance=ExtResource("38_a4die")]
+transform = Transform3D(1.0857, 0, -1.19209e-07, 0, 1.10161, 0, -2.98023e-08, 0, 0.783092, -0.206047, 0.154747, -0.794333)
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Empty4" parent="3D/RastVsRt/Rastérisation/CameraLine" instance=ExtResource("38_a4die")]
+transform = Transform3D(1.0857, 0, -1.78814e-07, 0, 1.10161, 0, -2.98023e-08, 0, 0.783092, 0.340714, 0.303679, -0.794333)
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Sun" type="Sprite3D" parent="3D/RastVsRt/Rastérisation"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 1.59755, 1.59759, -0.267892)
+texture = ExtResource("17_vikon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="3D/RastVsRt/Rastérisation/Sun"]
+libraries = {
+"": SubResource("AnimationLibrary_2hlsp")
+}
+autoplay = "Rotation"
+
+[node name="Lancer De rayons" type="Node3D" parent="3D/RastVsRt"]
+transform = Transform3D(0.746217, 0, 0, 0, 0.746217, 0, 0, 0, 0.746217, 1.577, -0.953987, 0.672064)
+
+[node name="Sphere" type="MeshInstance3D" parent="3D/RastVsRt/Lancer De rayons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.769291, 0, 0)
+cast_shadow = 2
+mesh = SubResource("SphereMesh_igxmv")
+
+[node name="Ground" type="MeshInstance3D" parent="3D/RastVsRt/Lancer De rayons/Sphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.501205, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_dqg4q")
+
+[node name="CameraLine" parent="3D/RastVsRt/Lancer De rayons" instance=ExtResource("39_7x2xc")]
+transform = Transform3D(-0.473237, 0, -1.00212, 0, 0.644, 0, 0.515797, 0, -0.919432, -1.98769, 0.143172, -2.11708)
+color = Color(0.141176, 0.435294, 0.552941, 1)
+
+[node name="Ray1" parent="3D/RastVsRt/Lancer De rayons/CameraLine" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 0, 0, 0.361834, 0.0226721, 0.140906, -0.807394)
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Mid" parent="3D/RastVsRt/Lancer De rayons/CameraLine/Ray1" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, -5.96046e-08, 0, 1, 0, 0, 0, 1, 3.57628e-07, 0, -4.21421)
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Renderer1" type="Node2D" parent="3D/RastVsRt/Lancer De rayons/CameraLine/Ray1" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Mid"), NodePath("../../../Sun")]
+color = Color(0.956863, 0.505882, 0.121569, 1)
+amount = 0.9
+
+[node name="Ray2" parent="3D/RastVsRt/Lancer De rayons/CameraLine" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, -8.9407e-08, 0, 1, 0, 0, 0, 0.361834, -0.180324, -0.0761192, -0.807394)
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Mid" parent="3D/RastVsRt/Lancer De rayons/CameraLine/Ray2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, -1.19209e-07, 0, 1, 0, 0, 0, 1, 0.0306371, 0, -4.97978)
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Renderer2" type="Node2D" parent="3D/RastVsRt/Lancer De rayons/CameraLine/Ray2" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Mid"), NodePath("../../../Sun")]
+color = Color(0.956863, 0.505882, 0.121569, 1)
+amount = 0.8
+
+[node name="Ray3" parent="3D/RastVsRt/Lancer De rayons/CameraLine" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, -8.9407e-08, 0, 1, 0, 0, 0, 0.361834, 0.181871, -0.164432, -0.807395)
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Mid" parent="3D/RastVsRt/Lancer De rayons/CameraLine/Ray3" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, -8.9407e-08, 0, 0.999999, 0, 1.78814e-07, 0, 1, 0.0562279, -0.838162, -5.18233)
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="End" parent="3D/RastVsRt/Lancer De rayons/CameraLine/Ray3" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, -8.9407e-08, 0, 0.999999, 0, 1.78814e-07, 0, 1, -0.0981702, 0.00532949, -5.51774)
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_m53ho")
+
+[node name="Renderer3" type="Node2D" parent="3D/RastVsRt/Lancer De rayons/CameraLine/Ray3" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Mid"), NodePath("../End")]
+color = Color(0.956863, 0.505882, 0.121569, 1)
+
+[node name="Sun" type="Sprite3D" parent="3D/RastVsRt/Lancer De rayons"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 1.59755, 1.59759, -0.267892)
+cast_shadow = 0
+texture = ExtResource("17_vikon")
+
+[node name="Rotation" type="AnimationPlayer" parent="3D/RastVsRt/Lancer De rayons/Sun"]
+libraries = {
+"": SubResource("AnimationLibrary_5v8ll")
+}
+autoplay = "Rotation"
+
+[node name="Materiaux" type="Node3D" parent="3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+
+[node name="Pivot" type="Node3D" parent="3D/Materiaux"]
+
+[node name="Cyan1" type="MeshInstance3D" parent="3D/Materiaux/Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+mesh = SubResource("SphereMesh_b4lq6")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_c6pvf")
+
+[node name="Orange1" type="MeshInstance3D" parent="3D/Materiaux/Pivot"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 1.73205, 0, 1)
+mesh = SubResource("SphereMesh_b4lq6")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_t8fuu")
+
+[node name="Gray1" type="MeshInstance3D" parent="3D/Materiaux/Pivot"]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 1.73205, 0, -1)
+mesh = SubResource("SphereMesh_b4lq6")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_qmd8d")
+
+[node name="Cyan2" type="MeshInstance3D" parent="3D/Materiaux/Pivot"]
+transform = Transform3D(-1, 0, -1.19209e-07, 0, 1, 0, 1.19209e-07, 0, -1, 0, 0, -2)
+mesh = SubResource("SphereMesh_b4lq6")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_ncvvr")
+
+[node name="Orange2" type="MeshInstance3D" parent="3D/Materiaux/Pivot"]
+transform = Transform3D(-0.5, 0, -0.866026, 0, 1, 0, 0.866026, 0, -0.5, -1.73205, 0, -1)
+mesh = SubResource("SphereMesh_b4lq6")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_necfy")
+
+[node name="Gray2" type="MeshInstance3D" parent="3D/Materiaux/Pivot"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -1.73205, 0, 1)
+mesh = SubResource("SphereMesh_b4lq6")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_0enjs")
+
+[node name="Rotation" type="AnimationPlayer" parent="3D/Materiaux/Pivot"]
+libraries = {
+"": SubResource("AnimationLibrary_3yya5")
+}
+autoplay = "Rotation"
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="3D/Materiaux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.15137)
+max_distance = 14.5
+size = Vector3(6.9436, 3.77832, 4)
+origin_offset = Vector3(0, 0, 1.13086)
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="3D/Materiaux"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.84863)
+size = Vector3(6.9436, 3.77832, 6)
+origin_offset = Vector3(0, 0, 1.97656)
+
+[node name="ShadingModels" type="Node3D" parent="3D"]
+transform = Transform3D(0.515361, 0, 0, 0, 0.515361, 0, 0, 0, 0.515361, 16, 7, 0)
+
+[node name="Gouraud" parent="3D/ShadingModels" instance=ExtResource("42_dvpoa")]
+
+[node name="Labert" parent="3D/ShadingModels" instance=ExtResource("43_e56jn")]
+
+[node name="Phong" parent="3D/ShadingModels" instance=ExtResource("44_cf3mb")]
+
+[node name="BXDF" type="Node3D" parent="3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+
+[node name="Surface" type="Sprite3D" parent="3D/BXDF"]
+transform = Transform3D(0.0296399, 0, 0, 0, 0.0296399, 0, 0, 0, 0.0296399, -1.16749, -0.276958, 0)
+texture = ExtResource("45_b4h0t")
+
+[node name="SSR" type="Sprite3D" parent="3D/BXDF/Surface"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.212569)
+modulate = Color(1, 1, 1, 0.392157)
+texture = ExtResource("46_ll87a")
+
+[node name="Rays Animation" type="AnimationPlayer" parent="3D/BXDF"]
+libraries = {
+"": SubResource("AnimationLibrary_svkar")
+}
+autoplay = "Rays"
+speed_scale = 0.0
+
+[node name="Rays" type="Node3D" parent="3D/BXDF"]
+
+[node name="Incident" type="Node2D" parent="3D/BXDF/Rays" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath("../Incident Begin"), NodePath("../Incident End")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+
+[node name="Refracted" type="Node2D" parent="3D/BXDF/Rays" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath("../Incident End"), NodePath("../Transmission Begin"), NodePath("../Transmision End")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+
+[node name="Incident Begin" parent="3D/BXDF/Rays" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.5, 0, 0, 0, 0.56249, 0, 0, 0, 0.5, -1.90311, 0.550216, 0)
+
+[node name="Incident End" parent="3D/BXDF/Rays" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.18288, -0.0972124, 0)
+
+[node name="Transmission Begin" parent="3D/BXDF/Rays" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.954636, -0.448672, 0)
+
+[node name="Transmision End" parent="3D/BXDF/Rays" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.5, 0, 0, 0, 0.56249, 0, 0, 0, 0.5, -0.234409, -1.0961, 0)
+
+[node name="BRDF Pivot" type="Node3D" parent="3D/BXDF/Rays"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18288, -0.0972124, 0)
+
+[node name="Diffuse 1" type="Node2D" parent="3D/BXDF/Rays/BRDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Diff 1")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+relative = false
+
+[node name="Diffuse 2" type="Node2D" parent="3D/BXDF/Rays/BRDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Diff 2")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+relative = false
+
+[node name="Diffuse 3" type="Node2D" parent="3D/BXDF/Rays/BRDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Diff 3")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+relative = false
+
+[node name="Diffuse 4" type="Node2D" parent="3D/BXDF/Rays/BRDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Diff 4")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+relative = false
+
+[node name="Diffuse 5" type="Node2D" parent="3D/BXDF/Rays/BRDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Diff 5")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+relative = false
+
+[node name="Specular" type="Node2D" parent="3D/BXDF/Rays/BRDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Spec")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+relative = false
+
+[node name="Diff 1" parent="3D/BXDF/Rays/BRDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.12941, 0.482963, 0, -0.482963, 0.12941, 0, 0, 0, 0.5, 0.394104, 0.105601, 0)
+skeleton = NodePath("../..")
+
+[node name="Diff 2" parent="3D/BXDF/Rays/BRDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.482963, 0.129409, 0, -0.129409, 0.482963, 0, 0, 0, 0.5, 0.105598, 0.394104, 0)
+skeleton = NodePath("../..")
+
+[node name="Diff 3" parent="3D/BXDF/Rays/BRDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.482963, -0.12941, 0, 0.12941, 0.482963, 0, 0, 0, 0.5, -0.1056, 0.394104, 0)
+skeleton = NodePath("../..")
+
+[node name="Diff 4" parent="3D/BXDF/Rays/BRDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.353553, -0.353553, 0, 0.353553, 0.353553, 0, 0, 0, 0.5, -0.288506, 0.288504, 0)
+skeleton = NodePath("../..")
+
+[node name="Diff 5" parent="3D/BXDF/Rays/BRDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.129409, -0.482963, 0, 0.482963, 0.129409, 0, 0, 0, 0.5, -0.394104, 0.105599, 0)
+skeleton = NodePath("../..")
+
+[node name="Spec" parent="3D/BXDF/Rays/BRDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.353553, 0.353553, 0, -0.353553, 0.353553, 0, 0, 0, 0.5, 0.543465, 0.543468, 0)
+skeleton = NodePath("../..")
+
+[node name="BTDF Pivot" parent="3D/BXDF/Rays" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.954636, -0.448672, 0)
+
+[node name="Transmision 1" type="Node2D" parent="3D/BXDF/Rays/BTDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Pivot/Transm 1")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+thickness = 0.0
+amount = 0.0
+relative = false
+
+[node name="Transmision 2" type="Node2D" parent="3D/BXDF/Rays/BTDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Pivot2/Transm 2")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+thickness = 0.0
+amount = 0.0
+relative = false
+
+[node name="Transmision 3" type="Node2D" parent="3D/BXDF/Rays/BTDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Pivot3/Transm 3")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+thickness = 0.0
+amount = 0.0
+relative = false
+
+[node name="Transmision 4" type="Node2D" parent="3D/BXDF/Rays/BTDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Pivot4/Transm 4")]
+color = Color(0.960784, 0.509804, 0.12549, 1)
+thickness = 0.0
+amount = 0.0
+relative = false
+
+[node name="Pivot" type="Node3D" parent="3D/BXDF/Rays/BTDF Pivot"]
+transform = Transform3D(0.241024, -0.970519, 0, 0.970519, 0.241024, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Transm 1" parent="3D/BXDF/Rays/BTDF Pivot/Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1.12498, 0, 0, 0, 1, 0, -0.962045, 0)
+skeleton = NodePath("../../..")
+
+[node name="Pivot2" type="Node3D" parent="3D/BXDF/Rays/BTDF Pivot"]
+transform = Transform3D(0.558426, -0.829554, 0, 0.829554, 0.558426, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Transm 2" parent="3D/BXDF/Rays/BTDF Pivot/Pivot2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1.12498, 0, 0, 0, 1, 0, -0.962045, 0)
+skeleton = NodePath("../../..")
+
+[node name="Pivot3" type="Node3D" parent="3D/BXDF/Rays/BTDF Pivot"]
+transform = Transform3D(0.808473, -0.588533, 0, 0.588533, 0.808473, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Transm 3" parent="3D/BXDF/Rays/BTDF Pivot/Pivot3" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1.12498, 0, 0, 0, 1, 0, -0.962045, 0)
+skeleton = NodePath("../../..")
+
+[node name="Pivot4" type="Node3D" parent="3D/BXDF/Rays/BTDF Pivot"]
+transform = Transform3D(0.961006, -0.276527, 0, 0.276527, 0.961006, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Transm 4" parent="3D/BXDF/Rays/BTDF Pivot/Pivot4" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1.12498, 0, 0, 0, 1, 0, -0.962045, 0)
+skeleton = NodePath("../../..")
+
+[node name="BSSDF Pivot" type="Node3D" parent="3D/BXDF/Rays"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18288, -0.0972124, 0)
+
+[node name="Translucence 1" type="Node2D" parent="3D/BXDF/Rays/BSSDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Ray 1"), NodePath("../Ray 1/1"), NodePath("../Ray 1/2")]
+color = Color(0.372549, 0.847059, 0.996078, 1)
+thickness = 0.0
+amount = 0.0
+
+[node name="Translucence 2" type="Node2D" parent="3D/BXDF/Rays/BSSDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Ray 2"), NodePath("../Ray 2/1"), NodePath("../Ray 2/2"), NodePath("../Ray 2/3")]
+color = Color(0.372549, 0.847059, 0.996078, 1)
+thickness = 0.0
+amount = 0.0
+
+[node name="Translucence 3" type="Node2D" parent="3D/BXDF/Rays/BSSDF Pivot" node_paths=PackedStringArray("positions")]
+script = ExtResource("40_morch")
+positions = [NodePath(".."), NodePath("../Ray 3"), NodePath("../Ray 3/1"), NodePath("../Ray 3/2")]
+color = Color(0.372549, 0.847059, 0.996078, 1)
+thickness = 0.0
+amount = 0.0
+
+[node name="Ray 1" parent="3D/BXDF/Rays/BSSDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.332829, 0, 0, 0, 0.374426, 0, 0, 0, 0.332829, 0.234264, -0.143468, 0)
+skeleton = NodePath("../..")
+
+[node name="1" parent="3D/BXDF/Rays/BSSDF Pivot/Ray 1" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28598, 0.362525, 0)
+skeleton = NodePath("../../..")
+
+[node name="2" parent="3D/BXDF/Rays/BSSDF Pivot/Ray 1" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.156639, 0.908611, 0)
+skeleton = NodePath("../../..")
+
+[node name="Ray 2" parent="3D/BXDF/Rays/BSSDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.332829, 0, 0, 0, 0.374426, 0, 0, 0, 0.332829, -0.0748329, -0.152882, 0)
+skeleton = NodePath("../..")
+
+[node name="1" parent="3D/BXDF/Rays/BSSDF Pivot/Ray 2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31427, -0.270239, 0)
+skeleton = NodePath("../../..")
+
+[node name="2" parent="3D/BXDF/Rays/BSSDF Pivot/Ray 2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.170784, -0.516156, 0)
+skeleton = NodePath("../../..")
+
+[node name="3" parent="3D/BXDF/Rays/BSSDF Pivot/Ray 2" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0177917, -0.985491, 0)
+skeleton = NodePath("../../..")
+
+[node name="Ray 3" parent="3D/BXDF/Rays/BSSDF Pivot" instance=ExtResource("38_a4die")]
+transform = Transform3D(0.332829, 0, 0, 0, 0.374426, 0, 0, 0, 0.332829, -0.2082, -0.118363, 0)
+skeleton = NodePath("../..")
+
+[node name="1" parent="3D/BXDF/Rays/BSSDF Pivot/Ray 3" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.182274, 0.308049, 0)
+skeleton = NodePath("../../..")
+
+[node name="2" parent="3D/BXDF/Rays/BSSDF Pivot/Ray 3" instance=ExtResource("38_a4die")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0670776, 0.657181, 0)
+skeleton = NodePath("../../..")
+
+[node name="Diffuse Pivot2" type="Node3D" parent="3D/BXDF/Rays"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18288, -0.0972124, 0)
+
+[node name="Background Element" type="MeshInstance3D" parent="3D/BXDF/Rays"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.40194, -0.224627, -0.629705)
+mesh = SubResource("CapsuleMesh_dfqwt")
+skeleton = NodePath("../BXDFSphere")
+surface_material_override/0 = SubResource("StandardMaterial3D_ewy8a")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="3D/BXDF/Rays/Background Element"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0276527, -0.191625, 0.519424)
+light_color = Color(0.0627451, 0.772549, 1, 1)
+light_energy = 1.855
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="3D/BXDF/Rays/Background Element"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0276527, 0.00277674, 0.519424)
+light_color = Color(0.0627451, 0.772549, 1, 1)
+light_energy = 1.855
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="3D/BXDF/Rays/Background Element"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0276527, 0.156832, 0.519424)
+light_color = Color(0.0627451, 0.772549, 1, 1)
+light_energy = 1.855
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="3D/BXDF/Rays/Background Element"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0276527, 0.31449, 0.519424)
+light_color = Color(0.0627451, 0.772549, 1, 1)
+light_energy = 1.855
+
+[node name="BXDFSphere" type="MeshInstance3D" parent="3D/BXDF/Rays"]
+transform = Transform3D(0.833062, 0, 0, 0, 0.833062, 0, 0, 0, 0.509136, 0.928062, -0.206251, 0)
+gi_mode = 0
+mesh = SubResource("SphereMesh_cdmyf")
+surface_material_override/0 = SubResource("StandardMaterial3D_ccnca")
+
+[node name="Wiggle" type="AnimationPlayer" parent="3D/BXDF/Rays/BXDFSphere"]
+libraries = {
+"": SubResource("AnimationLibrary_upqfi")
+}
+autoplay = "Wiggle"
+speed_scale = 0.5
+
+[node name="BXDF Hider" type="Sprite3D" parent="3D/BXDF/Rays"]
+transform = Transform3D(115.075, 0, -0.0452061, 0, 150, 0, 5.20742, 0, 0.998978, 1.26532, -1.19209e-07, 0.473333)
+texture = SubResource("GradientTexture1D_6ampj")
+
+[node name="PBR Material" type="Node3D" parent="3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 0)
+
+[node name="PBR Settings" type="AnimationPlayer" parent="3D/PBR Material"]
+libraries = {
+"": SubResource("AnimationLibrary_43wti")
+}
+
+[node name="Hider" type="Sprite3D" parent="3D/PBR Material"]
+transform = Transform3D(660.112, 0, 0, 0, 890.571, 0, 0, 0, 1, 0, 0, 5)
+texture = SubResource("GradientTexture1D_6ampj")
+
+[node name="HalfSkyBox" parent="3D/PBR Material" instance=ExtResource("47_yxgoa")]
+transform = Transform3D(1.9, 0, 0, 0, 1.9, 0, 0, 0, 1.9, 0, 0, 1.13803)
+
+[node name="Background" type="MeshInstance3D" parent="3D/PBR Material"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1)
+mesh = SubResource("CapsuleMesh_001rp")
+surface_material_override/0 = SubResource("StandardMaterial3D_l2df0")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="3D/PBR Material/Background"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.401998)
+layers = 2
+light_color = Color(0.0627451, 0.772549, 1, 1)
+light_energy = 2.0
+omni_range = 1.7289
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="3D/PBR Material/Background"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.309836, 0.401998)
+layers = 2
+light_color = Color(0.0627451, 0.772549, 1, 1)
+light_energy = 2.0
+omni_range = 1.7289
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="3D/PBR Material/Background"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.319841, 0.401998)
+layers = 2
+light_color = Color(0.0627451, 0.772549, 1, 1)
+light_energy = 2.0
+omni_range = 1.7289
+
+[node name="Wiggle" type="AnimationPlayer" parent="3D/PBR Material/Background"]
+libraries = {
+"": SubResource("AnimationLibrary_15q4t")
+}
+autoplay = "Wiggle"
+
+[node name="PBR Sphere" type="MeshInstance3D" parent="3D/PBR Material"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+mesh = SubResource("SphereMesh_ng4ty")
+surface_material_override/0 = SubResource("StandardMaterial3D_2bqsh")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="3D/PBR Material"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0824828)
+max_distance = 5.0
+size = Vector3(6.53027, 3.89355, 6.24609)
+origin_offset = Vector3(0, 0, 1.22266)
+
+[connection signal="frame_changed" from="Timeline" to="Utils/Annotations/Control/Pages" method="update_label"]
+[connection signal="frame_changed" from="Timeline" to="Navigator" method="update_label"]
+[connection signal="on_back_button_pressed" from="Navigator" to="Timeline" method="go_to_previous_frame"]
+[connection signal="on_forward_button_pressed" from="Navigator" to="Timeline" method="go_to_next_frame"]
+[connection signal="on_slide_chosen" from="Navigator" to="Timeline" method="go_to_frame"]
+
+[editable path="3D/RastVsRt/Rastérisation/Sphere"]
+[editable path="3D/RastVsRt/Rastérisation/SpereEdges"]

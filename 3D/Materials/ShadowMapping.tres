@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cuh84fioi5uw1"]
+
+[ext_resource type="Shader" uid="uid://cn2cq3upd6xuh" path="res://3D/Shaders/ShadowMapping.tres" id="1_ipbh1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ipbh1")
+shader_parameter/Base_albedo = Color(0.835938, 0.835938, 0.835938, 1)

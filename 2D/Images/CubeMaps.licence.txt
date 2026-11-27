@@ -1,0 +1,3 @@
+NOTE: The file related to cubemaps in this directory were modified from an original HDRI that can be found on https://polyhaven.com/a/brown_photostudio_02 it was created by Sergej Majboroda and they have the full credit on the creation of the original.
+
+The original file was released under https://creativecommons.org/publicdomain/zero/1.0/

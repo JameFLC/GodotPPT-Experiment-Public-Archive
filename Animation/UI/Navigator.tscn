@@ -1,0 +1,156 @@
+[gd_scene load_steps=10 format=3 uid="uid://4rbssbsx0f0d"]
+
+[ext_resource type="Texture2D" uid="uid://c6m0yavy5j6wc" path="res://2D/Images/ArrowLeft.svg" id="1_5eyf5"]
+[ext_resource type="Script" path="res://Animation/Scripts/Navigator/Navigator.gd" id="1_x4x5j"]
+[ext_resource type="Theme" uid="uid://ci258gqbm8f2l" path="res://Animation/UI/NavigatorTheme.tres" id="2_02wuu"]
+[ext_resource type="Texture2D" uid="uid://ddlt8fefv66e2" path="res://2D/Images/ArrowRight.svg" id="2_4re06"]
+[ext_resource type="FontFile" uid="uid://bdnm1k2yjm5t8" path="res://2D/SlideNodes/Resources/Fonts/Poppins/Poppins-Regular.ttf" id="2_s2wtb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq33u"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 256
+corner_radius_top_right = 256
+corner_radius_bottom_right = 256
+corner_radius_bottom_left = 256
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_biufx"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+bg_color = Color(1, 1, 1, 0.411765)
+border_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 256
+corner_radius_top_right = 256
+corner_radius_bottom_right = 256
+corner_radius_bottom_left = 256
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nhxtq"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 256
+corner_radius_top_right = 256
+corner_radius_bottom_right = 256
+corner_radius_bottom_left = 256
+corner_detail = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5b110"]
+
+[node name="Navigator" type="Panel"]
+clip_contents = true
+custom_minimum_size = Vector2(320, 80)
+theme_override_styles/panel = SubResource("StyleBoxFlat_sq33u")
+script = ExtResource("1_x4x5j")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BackContainer" type="MarginContainer" parent="HBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="BackButton" type="Button" parent="HBoxContainer/BackContainer"]
+layout_mode = 2
+theme = ExtResource("2_02wuu")
+icon = ExtResource("1_5eyf5")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="SlideNumberPanel" type="Panel" parent="HBoxContainer/MarginContainer"]
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_biufx")
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer/SlideNumberPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = -25.5
+offset_right = 59.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_s2wtb")
+theme_override_font_sizes/font_size = 36
+text = "00 / 01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NumberInput" type="LineEdit" parent="HBoxContainer/MarginContainer/SlideNumberPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_s2wtb")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/focus = SubResource("StyleBoxFlat_nhxtq")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5b110")
+alignment = 1
+context_menu_enabled = false
+virtual_keyboard_type = 2
+caret_blink = true
+
+[node name="Forward" type="MarginContainer" parent="HBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ForwardButton" type="Button" parent="HBoxContainer/Forward"]
+layout_mode = 2
+theme = ExtResource("2_02wuu")
+icon = ExtResource("2_4re06")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="HBoxContainer/BackContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="focus_entered" from="HBoxContainer/MarginContainer/SlideNumberPanel/NumberInput" to="." method="_on_number_input_focus_entered"]
+[connection signal="focus_exited" from="HBoxContainer/MarginContainer/SlideNumberPanel/NumberInput" to="." method="_on_number_input_focus_exited"]
+[connection signal="mouse_entered" from="HBoxContainer/MarginContainer/SlideNumberPanel/NumberInput" to="." method="_on_number_input_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/MarginContainer/SlideNumberPanel/NumberInput" to="." method="_on_number_input_mouse_exited"]
+[connection signal="text_submitted" from="HBoxContainer/MarginContainer/SlideNumberPanel/NumberInput" to="." method="_on_number_input_text_submitted"]
+[connection signal="pressed" from="HBoxContainer/Forward/ForwardButton" to="." method="_on_forward_button_pressed"]

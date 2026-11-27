@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dit7n41dswffs"]
+
+[ext_resource type="Script" path="res://2D/SlideNodes/Scripts/List/ListBuilder.gd" id="1_ubqqe"]
+[ext_resource type="PackedScene" uid="uid://c0424eouopbyb" path="res://2D/SlideNodes/SlideScenes/Lists/BulletElement.tscn" id="2_1xr67"]
+
+[node name="ListBuilder" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("1_ubqqe")
+scene = ExtResource("2_1xr67")
+
+[node name="ElementContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1

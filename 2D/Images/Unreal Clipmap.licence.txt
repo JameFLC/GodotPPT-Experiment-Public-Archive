@@ -1,0 +1,3 @@
+Some images in this folder are either original or modified version of the publically available virtual shadow map documentation of Unreal Engine 5.
+Original image © Epic Games, Inc. All rights reserved. Image sourced from the official Unreal Engine documentation. Used with attribution.
+https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine

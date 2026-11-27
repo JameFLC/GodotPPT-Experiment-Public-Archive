@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://jcs6hcl6q5in"]
+
+[ext_resource type="Theme" uid="uid://mb21i2n52rel" path="res://2D/SlideNodes/Themes/SlidesWhite.tres" id="1_eil6a"]
+[ext_resource type="Script" path="res://2D/SlideNodes/Scripts/Slides/BulletListSlide.gd" id="1_g2tbr"]
+[ext_resource type="PackedScene" uid="uid://dit7n41dswffs" path="res://2D/SlideNodes/SlideScenes/Lists/ListBuilder.tscn" id="1_nf4rs"]
+
+[node name="BulletList" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_eil6a")
+script = ExtResource("1_g2tbr")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+text = "Slide title"
+autowrap_mode = 3
+
+[node name="ListPositioner" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ListPositioner"]
+layout_mode = 2
+alignment = 1
+
+[node name="ListTitle" type="Label" parent="MarginContainer/VBoxContainer/ListPositioner/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.509804, 0.12549, 1)
+theme_override_font_sizes/font_size = 45
+text = "Bullet list title"
+
+[node name="ListBuilder" parent="MarginContainer/VBoxContainer/ListPositioner/VBoxContainer" instance=ExtResource("1_nf4rs")]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 0

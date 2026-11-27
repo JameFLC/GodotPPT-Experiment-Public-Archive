@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 86 86" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g id="Artboard2" transform="matrix(1,0,0,1,-7.49615,-7.49615)">
+        <rect x="7.496" y="7.496" width="85.008" height="85.008" style="fill:none;"/>
+        <clipPath id="_clip1">
+            <rect x="7.496" y="7.496" width="85.008" height="85.008"/>
+        </clipPath>
+        <g clip-path="url(#_clip1)">
+            <g transform="matrix(0.850077,0,0,0.850077,7.9923,7.9923)">
+                <circle cx="50" cy="50" r="50" style="fill:white;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-199.504,-46.0038)">
+                <g transform="matrix(0.714286,0,0,0.714286,70.3664,25.0714)">
+                    <path d="M251.487,80.4C262.305,80.4 271.087,89.182 271.087,100C271.087,110.818 262.305,119.6 251.487,119.6C240.669,119.6 231.887,110.818 231.887,100C231.887,89.182 240.669,80.4 251.487,80.4ZM251.487,86C243.76,86 237.487,92.273 237.487,100C237.487,107.727 243.76,114 251.487,114C259.214,114 265.487,107.727 265.487,100C265.487,92.273 259.214,86 251.487,86Z" style="fill:rgb(244,129,31);"/>
+                </g>
+                <g transform="matrix(0.9125,0,0,0.9125,21.875,5.25)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(0.790248,-0.45625,0.45625,0.790248,6.81295,131.538)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(0.45625,-0.790248,0.790248,0.45625,56.9127,248.437)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(1.6768e-15,-0.9125,0.9125,1.6768e-15,158.75,324.625)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(-0.45625,-0.790248,0.790248,-0.45625,285.038,339.687)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(-0.790248,-0.45625,0.45625,-0.790248,401.937,289.587)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(-0.9125,-3.3536e-15,3.3536e-15,-0.9125,478.125,187.75)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(-0.790248,0.45625,-0.45625,-0.790248,493.187,61.4623)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(-0.45625,0.790248,-0.790248,-0.45625,443.087,-55.437)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(-5.0304e-15,0.9125,-0.9125,-5.0304e-15,341.25,-131.625)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(0.45625,0.790248,-0.790248,0.45625,214.962,-146.687)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+                <g transform="matrix(0.790248,0.45625,-0.45625,0.790248,98.063,-96.5873)">
+                    <path d="M226,100L210,100" style="fill:none;stroke:rgb(244,129,31);stroke-width:4.38px;"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

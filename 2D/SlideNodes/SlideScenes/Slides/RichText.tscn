@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkeo73a5lcxy8"]
+
+[ext_resource type="Script" path="res://2D/SlideNodes/Scripts/Slides/RichTextSlide.gd" id="1_ru058"]
+
+[node name="RichText" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ru058")
+rich_text = "[b]Rich text title[/b]
+[ul]
+With bulle
+[ul]
+And nested ones
+[/ul]
+[/ul]
+And [code]monospace[/code].
+And even [color=\"red\"]colored text.[/color]"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+text = "Slide title"
+autowrap_mode = 3
+
+[node name="TextPositioner" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TextPositioner"]
+layout_mode = 2
+alignment = 1
+
+[node name="RichText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/TextPositioner/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Rich text title[/b]
+[ul]
+With bulle
+[ul]
+And nested ones
+[/ul]
+[/ul]
+And [code]monospace[/code].
+And even [color=\"red\"]colored text.[/color]"
+fit_content = true
+autowrap_mode = 0

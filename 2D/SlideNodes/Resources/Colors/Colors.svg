@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 32 224" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="Divider" transform="matrix(1,0,0,1,0,192)">
+        <rect x="0" y="0" width="32" height="32" style="fill:rgb(224,229,235);"/>
+    </g>
+    <g id="Secondary-Text" serif:id="Secondary Text" transform="matrix(1,0,0,1,0,160)">
+        <rect x="0" y="0" width="32" height="32" style="fill:rgb(150,170,195);"/>
+    </g>
+    <g id="Primary-Text" serif:id="Primary Text" transform="matrix(1,0,0,1,0,128)">
+        <rect x="0" y="0" width="32" height="32" style="fill:rgb(2,7,15);"/>
+    </g>
+    <g id="Background" transform="matrix(1,0,0,1,0,96)">
+        <rect x="0" y="0" width="32" height="32" style="fill:rgb(240,244,250);"/>
+    </g>
+    <g id="Accent" transform="matrix(1,0,0,1,0,64)">
+        <rect x="0" y="0" width="32" height="32" style="fill:rgb(130,177,244);"/>
+    </g>
+    <g id="Light-Primary" serif:id="Light Primary" transform="matrix(1,0,0,1,0,32)">
+        <rect x="0" y="0" width="32" height="32" style="fill:rgb(229,237,248);"/>
+    </g>
+    <rect id="Primary" x="0" y="0" width="32" height="32" style="fill:rgb(194,208,227);"/>
+</svg>

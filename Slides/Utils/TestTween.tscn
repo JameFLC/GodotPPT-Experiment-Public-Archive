@@ -1,0 +1,409 @@
+[gd_scene load_steps=10 format=3 uid="uid://odw33ldfwihd"]
+
+[ext_resource type="Script" path="res://Animation/Scripts/Timeline.gd" id="1_3ot4h"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Base/SlideKeyframe.gd" id="2_pw5xp"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/ColorPropertyKeyframe.gd" id="3_cerfi"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/Vector2PropertyKeyframe.gd" id="4_y1y4d"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/FloatPropertyKeyframe.gd" id="5_gtxig"]
+[ext_resource type="Texture2D" uid="uid://c4062miunotof" path="res://icon.svg" id="6_f1ktu"]
+[ext_resource type="Script" path="res://Animation/Scripts/Test/TimelineLabel.gd" id="7_ms5x3"]
+[ext_resource type="Script" path="res://Animation/Scripts/Test/TimelineProgressbar.gd" id="8_60lyi"]
+[ext_resource type="Texture2D" uid="uid://csmj5n0jjykth" path="res://2D/Images/The Goat.png" id="9_ghh0d"]
+
+[node name="Node2D" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("1_3ot4h")
+
+[node name="Frame 1" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("2_pw5xp")
+color = Color(1, 1, 1, 0)
+hidden_by_default = false
+node = NodePath("../../Slides/Slide 1")
+
+[node name="Frame 2" type="Node" parent="Timeline/Frame 1" node_paths=PackedStringArray("node")]
+script = ExtResource("2_pw5xp")
+node = NodePath("../../../Slides/Slide 2")
+
+[node name="Frame 2" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("3_cerfi")
+end_value = Color(1, 1, 1, 0)
+node = NodePath("../../Slides")
+property = "modulate"
+
+[node name="Frame 3" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(75, 225)
+node = NodePath("../../Icon")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second" type="Node" parent="Timeline/Frame 3" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(500, 225)
+node = NodePath("../../../Second")
+property = "position"
+
+[node name="Frame 4" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(75, 375)
+node = NodePath("../../Icon")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second2" type="Node" parent="Timeline/Frame 4" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(2, 2)
+node = NodePath("../../../Second")
+property = "scale"
+duration = 5.0
+transition = 5
+ease = 1
+
+[node name="Second3" type="Node" parent="Timeline/Frame 4/Second2" node_paths=PackedStringArray("node")]
+script = ExtResource("3_cerfi")
+end_value = Color(0.447059, 0.588235, 1, 1)
+node = NodePath("../../../../Second")
+property = "modulate"
+transition = 5
+ease = 1
+
+[node name="Frame 5" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(75, 525)
+node = NodePath("../../Icon")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second4" type="Node" parent="Timeline/Frame 5" node_paths=PackedStringArray("node")]
+script = ExtResource("5_gtxig")
+end_value = 6.283
+node = NodePath("../../../Second")
+property = "rotation"
+transition = 7
+ease = 1
+
+[node name="Frame 6" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(225, 525)
+node = NodePath("../../Icon")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second5" type="Node" parent="Timeline/Frame 6" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(900, 225)
+node = NodePath("../../../Second")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second3" type="Node" parent="Timeline/Frame 6" node_paths=PackedStringArray("node")]
+script = ExtResource("3_cerfi")
+end_value = Color(0.921569, 0.247059, 0.470588, 1)
+node = NodePath("../../../Second")
+property = "modulate"
+transition = 5
+ease = 1
+
+[node name="Frame 7" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(225, 675)
+node = NodePath("../../Icon")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second6" type="Node" parent="Timeline/Frame 7" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(900, 375)
+node = NodePath("../../../Second")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second4" type="Node" parent="Timeline/Frame 7" node_paths=PackedStringArray("node")]
+script = ExtResource("3_cerfi")
+node = NodePath("../../../Second")
+property = "modulate"
+transition = 5
+ease = 1
+
+[node name="Second3" type="Node" parent="Timeline/Frame 7" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(1, 1)
+node = NodePath("../../../Second")
+property = "scale"
+transition = 5
+ease = 1
+
+[node name="Second5" type="Node" parent="Timeline/Frame 7" node_paths=PackedStringArray("node")]
+script = ExtResource("5_gtxig")
+end_value = 3.142
+node = NodePath("../../../Second")
+property = "rotation"
+transition = 9
+ease = 1
+
+[node name="Frame 8" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(375, 675)
+node = NodePath("../../Icon")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second6" type="Node" parent="Timeline/Frame 8" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(545, 675)
+node = NodePath("../../../Second")
+property = "position"
+transition = 5
+ease = 1
+
+[node name="Second5" type="Node" parent="Timeline/Frame 8" node_paths=PackedStringArray("node")]
+script = ExtResource("5_gtxig")
+node = NodePath("../../../Second")
+property = "rotation"
+duration = 1.5
+transition = 5
+ease = 1
+
+[node name="Frame 9" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(375, 525)
+node = NodePath("../../Icon")
+property = "position"
+ease = 1
+
+[node name="Second6" type="Node" parent="Timeline/Frame 9" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(545, 525)
+node = NodePath("../../../Second")
+property = "position"
+ease = 0
+
+[node name="Second5" type="Node" parent="Timeline/Frame 9" node_paths=PackedStringArray("node")]
+script = ExtResource("5_gtxig")
+end_value = 0.5
+node = NodePath("../../../Second")
+property = "skew"
+duration = 0.1
+delay = 0.4
+transition = 5
+
+[node name="Second7" type="Node" parent="Timeline/Frame 9" node_paths=PackedStringArray("node")]
+script = ExtResource("5_gtxig")
+end_value = -0.5
+node = NodePath("../../../Icon")
+property = "skew"
+duration = 0.1
+delay = 0.4
+transition = 5
+
+[node name="Frame 10" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(225, 525)
+node = NodePath("../../Icon")
+property = "position"
+transition = 3
+
+[node name="Second6" type="Node" parent="Timeline/Frame 10" node_paths=PackedStringArray("node")]
+script = ExtResource("4_y1y4d")
+end_value = Vector2(695, 525)
+node = NodePath("../../../Second")
+property = "position"
+transition = 3
+
+[node name="Second5" type="Node" parent="Timeline/Frame 10" node_paths=PackedStringArray("node")]
+script = ExtResource("5_gtxig")
+node = NodePath("../../../Second")
+property = "skew"
+transition = 5
+
+[node name="Second7" type="Node" parent="Timeline/Frame 10" node_paths=PackedStringArray("node")]
+script = ExtResource("5_gtxig")
+node = NodePath("../../../Icon")
+property = "skew"
+transition = 5
+
+[node name="Frame 11" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("2_pw5xp")
+hide_next_frame = false
+node = NodePath("../../TextureRect")
+duration = 3.0
+ease = 1
+
+[node name="Icon" type="Sprite2D" parent="."]
+process_priority = 400
+position = Vector2(75, 75)
+texture = ExtResource("6_f1ktu")
+
+[node name="Second" type="Sprite2D" parent="."]
+process_priority = 400
+position = Vector2(500, 75)
+texture = ExtResource("6_f1ktu")
+
+[node name="Slides" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Slide 1" type="Control" parent="Slides"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Slides/Slide 1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.5
+offset_top = 19.0
+offset_right = 170.5
+offset_bottom = 102.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Hello World"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Paragraph" type="Label" parent="Slides/Slide 1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -21.0
+offset_right = 88.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "This is a paragraph 
+👁️👄👁️
+
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slide 2" type="Control" parent="Slides"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Slides/Slide 2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.5
+offset_top = 19.0
+offset_right = 170.5
+offset_bottom = 102.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Lorem"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Paragraph" type="Label" parent="Slides/Slide 2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -21.0
+offset_right = 88.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Ipsum"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 311.0
+offset_top = -42.0
+offset_right = 363.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 0.372549)
+theme_override_font_sizes/font_size = 30
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_ms5x3")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -21.0
+offset_right = 300.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 0
+show_percentage = false
+script = ExtResource("8_60lyi")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -202.0
+offset_top = -202.0
+offset_right = 202.0
+offset_bottom = 202.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_ghh0d")
+expand_mode = 1
+
+[connection signal="frame_changed" from="Timeline" to="Label" method="update_label"]
+[connection signal="frame_changed" from="Timeline" to="ProgressBar" method="update_progress_bar"]

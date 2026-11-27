@@ -1,0 +1,589 @@
+[gd_scene load_steps=28 format=3 uid="uid://blu8jt5u7omga"]
+
+[ext_resource type="Script" path="res://Animation/Scripts/Timeline.gd" id="1_2wysu"]
+[ext_resource type="Theme" uid="uid://mb21i2n52rel" path="res://2D/SlideNodes/Themes/SlidesWhite.tres" id="1_ct8g3"]
+[ext_resource type="PackedScene" uid="uid://b03ayvufxn6q2" path="res://2D/SlideNodes/SlideScenes/Slides/Summary.tscn" id="2_vs0un"]
+[ext_resource type="Texture2D" uid="uid://dqgm2j6t4q2m8" path="res://2D/SlideNodes/Resources/SoftCubes/SoftCube_Gloss.png" id="3_7t8p0"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Properties/AnimationKeyframe.gd" id="3_hcilr"]
+[ext_resource type="Script" path="res://Animation/Scripts/Keyframes/Base/SlideKeyframe.gd" id="3_t555q"]
+[ext_resource type="PackedScene" uid="uid://kttywm4c5jja" path="res://2D/SlideNodes/SlideScenes/Slides/SectionTitle.tscn" id="4_uhme7"]
+[ext_resource type="PackedScene" uid="uid://dkeo73a5lcxy8" path="res://2D/SlideNodes/SlideScenes/Slides/RichText.tscn" id="5_q40kg"]
+[ext_resource type="Theme" uid="uid://neba48sax3dj" path="res://2D/SlideNodes/Themes/SlideBlue.tres" id="6_cf0ti"]
+[ext_resource type="PackedScene" uid="uid://jcs6hcl6q5in" path="res://2D/SlideNodes/SlideScenes/Slides/BulletList.tscn" id="7_s5hym"]
+[ext_resource type="Script" path="res://Scripts/LineDrawing/MultilineArrowAmount3D.gd" id="11_g8si7"]
+[ext_resource type="PackedScene" uid="uid://bi0wfrf5uwsb0" path="res://Lines/CameraLine.tscn" id="12_0rnx6"]
+
+[sub_resource type="Animation" id="Animation_fdipj"]
+resource_name = "Move"
+length = 5.0
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(740, 64), Vector2(830, 387), Vector2(460, 575), Vector2(998, 541), Vector2(1163, 322)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 3, 5),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(40.0001, 39.9998), Vector2(272, 40), Vector2(40, 40), Vector2(40, 265)]
+}
+
+[sub_resource type="Animation" id="Animation_h08ri"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(40.0001, 39.9998)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m0khh"]
+_data = {
+"Move": SubResource("Animation_fdipj"),
+"RESET": SubResource("Animation_h08ri")
+}
+
+[sub_resource type="Animation" id="Animation_c3tdm"]
+resource_name = "Line"
+length = 1.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(-2.73208, -2.73208),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_j6amd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yktmf"]
+_data = {
+"Line": SubResource("Animation_c3tdm"),
+"RESET": SubResource("Animation_j6amd")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bkts"]
+shading_mode = 0
+albedo_color = Color(1, 0.392157, 0.14902, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rx0sj"]
+material = SubResource("StandardMaterial3D_2bkts")
+radius = 0.1
+height = 0.2
+radial_segments = 4
+rings = 1
+
+[sub_resource type="Animation" id="Animation_twmo0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.41904, -0.761146, 0.544152)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.08149, -0.782385, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.159465, 1.05907, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_clkcs"]
+resource_name = "new_animation"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(-1.41904, -0.761146, 0.544152), Vector3(0.475757, -0.761146, 0.799839)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(1.08149, -0.782385, 0), Vector3(1.08149, 1.08316, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(-0.159465, 1.05907, 0), Vector3(-1.87399, 1.05907, 0.441859)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r2e7o"]
+_data = {
+"RESET": SubResource("Animation_twmo0"),
+"new_animation": SubResource("Animation_clkcs")
+}
+
+[sub_resource type="Animation" id="Animation_74jsb"]
+resource_name = "Cam"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(-2.46229, -2.46229),
+"update": 0,
+"values": [Vector3(-2.13565, -0.327149, 3.12401), Vector3(2.01406, 0.767754, 2.7749)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(-2.46229, -2.46229),
+"update": 0,
+"values": [Vector3(0, -0.219021, 0), Vector3(-0.261642, 0.764507, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lwppb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.82274, 0, 2.09174)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.219021, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cotg8"]
+_data = {
+"Cam": SubResource("Animation_74jsb"),
+"RESET": SubResource("Animation_lwppb")
+}
+
+[sub_resource type="BoxMesh" id="BoxMesh_84hsa"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("1_2wysu")
+
+[node name="Titre" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("3_t555q")
+node = NodePath("../../White/Summary")
+transition = 4
+ease = 1
+
+[node name="Animation" type="Node" parent="Timeline/Titre" node_paths=PackedStringArray("node")]
+script = ExtResource("3_hcilr")
+end_value = 1.0
+node = NodePath("../../../White/ColorRect/MoveTest")
+duration = 1.0
+
+[node name="Titre2" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("3_t555q")
+node = NodePath("../../White/SectionTitle")
+transition = 4
+ease = 1
+
+[node name="Animation2" type="Node" parent="Timeline/Titre2" node_paths=PackedStringArray("node")]
+script = ExtResource("3_hcilr")
+end_value = 3.0
+node = NodePath("../../../White/ColorRect/MoveTest")
+duration = 4.0
+transition = 9
+ease = 1
+
+[node name="Titre3" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("3_t555q")
+node = NodePath("../../White/RichText")
+transition = 4
+ease = 1
+
+[node name="Animation3" type="Node" parent="Timeline/Titre3" node_paths=PackedStringArray("node")]
+script = ExtResource("3_hcilr")
+end_value = 5.0
+node = NodePath("../../../White/ColorRect/MoveTest")
+duration = 2.0
+
+[node name="Titre4" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("3_t555q")
+node = NodePath("../../Blue")
+transition = 4
+ease = 1
+
+[node name="Titre5" type="Node" parent="Timeline" node_paths=PackedStringArray("node")]
+script = ExtResource("3_t555q")
+node = NodePath("../../White/RichText")
+transition = 4
+ease = 1
+
+[node name="Animation3" type="Node" parent="Timeline/Titre5" node_paths=PackedStringArray("node")]
+script = ExtResource("3_hcilr")
+end_value = 3.0
+node = NodePath("../../../White/ColorRect/MoveTest")
+duration = 2.0
+
+[node name="White" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ct8g3")
+
+[node name="Background" type="Panel" parent="White"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Summary" parent="White" instance=ExtResource("2_vs0un")]
+visible = false
+layout_mode = 1
+title = "Résumé"
+sections = Array[String](["Point de départ", "L'IUT de Puy", "L'ENJMIN", "L'alternance", "Conclusion", "Q&A"])
+
+[node name="TextureRect" type="TextureRect" parent="White/Summary"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 88.0
+offset_top = -46.0
+offset_right = 291.0
+offset_bottom = 147.0
+grow_vertical = 2
+texture = ExtResource("3_7t8p0")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="White/Summary"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -319.0
+offset_top = -46.0
+offset_right = -116.0
+offset_bottom = 147.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_7t8p0")
+expand_mode = 1
+
+[node name="SectionTitle" parent="White" instance=ExtResource("4_uhme7")]
+visible = false
+layout_mode = 1
+title = "Point de départ"
+description = "Projet personnel et professionnel"
+
+[node name="TextureRect2" type="TextureRect" parent="White/SectionTitle"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -171.0
+offset_right = -100.0
+offset_bottom = 171.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_7t8p0")
+expand_mode = 1
+
+[node name="RichText" parent="White" instance=ExtResource("5_q40kg")]
+visible = false
+layout_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="White/RichText"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -171.0
+offset_right = -100.0
+offset_bottom = 171.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_7t8p0")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="White"]
+layout_mode = 1
+offset_right = 40.0001
+offset_bottom = 39.9998
+color = Color(0, 0, 0, 1)
+
+[node name="MoveTest" type="AnimationPlayer" parent="White/ColorRect"]
+libraries = {
+"": SubResource("AnimationLibrary_m0khh")
+}
+
+[node name="Blue" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_cf0ti")
+
+[node name="Background" type="Panel" parent="Blue"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Les Plus de L\'IUT" parent="Blue" instance=ExtResource("7_s5hym")]
+visible = false
+layout_mode = 1
+theme = ExtResource("6_cf0ti")
+title = "Les + de l'IUT du Puy"
+list_elements = Array[String](["Techniquement Solide", "Spécialisation 3D", "Projets Tuts intéressants"])
+
+[node name="Les Moins de L\'IUT" parent="Blue" instance=ExtResource("7_s5hym")]
+visible = false
+layout_mode = 1
+theme = ExtResource("6_cf0ti")
+title = "Les - de l'IUT du Puy"
+list_elements = Array[String](["Tendance à mal ce vendre", "Mauvais timings des exams"])
+
+[node name="CameraLine" parent="." instance=ExtResource("12_0rnx6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.913744, -0.523356, 0)
+color = Color(0, 0.113725, 1, 1)
+
+[node name="CameraLine2" parent="." instance=ExtResource("12_0rnx6")]
+transform = Transform3D(0.499782, 0, 0, 0, 0.499782, 0, 0, 0, 1.19164, 0.762897, -0.523356, 0)
+color = Color(1, 0, 0.705882, 1)
+
+[node name="TestLine" type="Node2D" parent="." node_paths=PackedStringArray("positions")]
+z_index = 1
+script = ExtResource("11_g8si7")
+positions = [NodePath("../Node3D/MeshInstance3D"), NodePath("../Node3D/MeshInstance3D2"), NodePath("../Node3D/MeshInstance3D3")]
+color = Color(1, 0.627451, 0, 1)
+angle = 35.0
+amount = 0.0
+
+[node name="Line" type="AnimationPlayer" parent="TestLine"]
+libraries = {
+"": SubResource("AnimationLibrary_yktmf")
+}
+autoplay = "Line"
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D"]
+transform = Transform3D(0.976111, 0, -0.217274, 0, 1, 0, 0.217274, 0, 0.976111, -1.82274, 0, 2.09174)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08149, -0.782385, 0)
+visible = false
+mesh = SubResource("SphereMesh_rx0sj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.159465, 1.05907, 0)
+visible = false
+mesh = SubResource("SphereMesh_rx0sj")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.41904, -0.761146, 0.544152)
+visible = false
+mesh = SubResource("SphereMesh_rx0sj")
+
+[node name="Points" type="AnimationPlayer" parent="Node3D"]
+libraries = {
+"": SubResource("AnimationLibrary_r2e7o")
+}
+autoplay = "new_animation"
+
+[node name="Camera" type="AnimationPlayer" parent="Node3D"]
+libraries = {
+"": SubResource("AnimationLibrary_cotg8")
+}
+autoplay = "Cam"
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.0817928, 0, 0, 0, 0.0897526, 0, 0, 0, 18.7473, 0, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.0817928, 0, 0, 0, 0.0897526, 0, 0, 0, 18.7473, 1, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.0817928, 0, 0, 0, 0.0897526, 0, 0, 0, 18.7473, 2, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.0817928, 0, 0, 0, 0.0897526, 0, 0, 0, 18.7473, 3, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.0817928, 0, 0, 0, 0.0897526, 0, 0, 0, 18.7473, -1, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.0817928, 0, 0, 0, 0.0897526, 0, 0, 0, 18.7473, -2, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(0.0817928, 0, 0, 0, 0.0897526, 0, 0, 0, 18.7473, -3, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-3.57528e-09, 0, -18.7473, 0, 0.0897526, 0, 0.0817928, 0, -8.1947e-07, 0, -1, 0)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-3.57528e-09, 0, -18.7473, 0, 0.0897526, 0, 0.0817928, 0, -8.1947e-07, -4.37114e-08, -1, 1)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-3.57528e-09, 0, -18.7473, 0, 0.0897526, 0, 0.0817928, 0, -8.1947e-07, -8.74228e-08, -1, 2)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-3.57528e-09, 0, -18.7473, 0, 0.0897526, 0, 0.0817928, 0, -8.1947e-07, -1.31134e-07, -1, 3)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-3.57528e-09, 0, -18.7473, 0, 0.0897526, 0, 0.0817928, 0, -8.1947e-07, 4.37114e-08, -1, -1)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-3.57528e-09, 0, -18.7473, 0, 0.0897526, 0, 0.0817928, 0, -8.1947e-07, 8.74228e-08, -1, -2)
+mesh = SubResource("BoxMesh_84hsa")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-3.57528e-09, 0, -18.7473, 0, 0.0897526, 0, 0.0817928, 0, -8.1947e-07, 1.31134e-07, -1, -3)
+mesh = SubResource("BoxMesh_84hsa")

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsv5bfrwjxxcs"]
+
+[ext_resource type="Script" path="res://Scripts/AutoHide3d.gd" id="1_nifjt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ytydo"]
+shading_mode = 0
+albedo_color = Color(0.976471, 0.615686, 0.282353, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_a7drl"]
+material = SubResource("StandardMaterial3D_ytydo")
+radius = 0.05
+height = 0.1
+radial_segments = 4
+rings = 1
+
+[node name="Empty" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_a7drl")
+script = ExtResource("1_nifjt")
